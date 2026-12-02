@@ -45,7 +45,7 @@
   }
 
   const SHOP = {
-    name: "Wireframe Garage",
+    name: "WireFab MFG",
     email: "",
     shipTime: "ships in 3–5 business days",
     shippingCost: 0,

@@ -1,4 +1,4 @@
-# Wireframe Garage website
+# WireFab MFG website
 
 A plain static website: HTML, CSS and a little JavaScript, with no build step and no server.
 
@@ -6,7 +6,7 @@ A plain static website: HTML, CSS and a little JavaScript, with no build step an
 
 ## Changing products, the FAQ and settings
 
-After setup you don't edit files by hand. Go to **app.pagescms.org**, open `wireframe-garage`, and use:
+After setup you don't edit files by hand. Go to **app.pagescms.org**, open `wireframegarage.github.io`, and use:
 
 - **Products:** add, edit or hide products, upload photos, and set prices for the model file, printed part and sticker versions. Leave a price empty if you don't sell it that way.
 - **FAQ & policies:** the questions and the Shipping / Returns / File license / Privacy text near the bottom of the page. Each policy also gets a link in the footer.

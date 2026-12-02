@@ -1,8 +1,8 @@
-# Putting Wireframe Garage online (one-time setup)
+# Putting WireFab MFG online (one-time setup)
 
 This takes about 20 minutes, and everything here is free. When you're done you'll have:
 
-- **the live site** at `https://YOUR-GITHUB-NAME.github.io/wireframe-garage/`
+- **the live site** at `https://wirechuck.github.io/wireframegarage.github.io/`
 - **an online editor** at **app.pagescms.org**, where you add and change products from any computer or phone
 
 Only you can make changes. The editor works by signing in with your GitHub account, and only accounts you give access to the site's files can edit them.
@@ -16,7 +16,7 @@ Sign up at **github.com/signup**. GitHub stores the site's files and keeps a his
 ## 2. Create a place for the site (a "repository")
 
 1. Click the **+** at the top right of GitHub → **New repository**.
-2. **Repository name:** `wireframe-garage`
+2. **Repository name:** `wireframegarage.github.io`
 3. Choose **Public**. Free GitHub hosting needs this. People could look at the site's files, but they can already see all of it on the website, and only you can change anything.
 4. Leave the other options alone and click **Create repository**.
 
@@ -36,8 +36,8 @@ Sign up at **github.com/signup**. GitHub stores the site's files and keeps a his
 ## 5. Connect the editor
 
 1. Go to **app.pagescms.org** and click **Sign in with GitHub**.
-2. When it asks, install the Pages CMS app on your account. Choose **Only select repositories** and pick `wireframe-garage`.
-3. Open `wireframe-garage`. In the left menu you'll see **Products**, **FAQ & policies** and **Shop settings**.
+2. When it asks, install the Pages CMS app on your account. Choose **Only select repositories** and pick `wireframegarage.github.io`.
+3. Open `wireframegarage.github.io`. In the left menu you'll see **Products**, **FAQ & policies** and **Shop settings**.
 
 ## 6. First things to change
 
@@ -49,7 +49,7 @@ Sign up at **github.com/signup**. GitHub stores the site's files and keeps a his
 
 ## Adding a product (every time)
 
-1. Go to **app.pagescms.org** → `wireframe-garage` → **Products**.
+1. Go to **app.pagescms.org** → `wireframegarage.github.io` → **Products**.
 2. Click the button at the bottom of the list to add an item, and fill in the name, category, what it fits, a description and the bullet points.
 3. **Photos:** drag them in from your computer or phone. The first one is shown on the shop card.
 4. **Prices:** fill in a price for each way you sell it (model file, printed part, sticker). Leave a price empty if you don't sell it that way. A product with no prices at all doesn't show up.
