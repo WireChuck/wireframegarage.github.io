@@ -183,9 +183,10 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible {
 }
 
 /* ── Banner ─────────────────────────────────────────────────── */
-/* The whole image is always shown, top of the sky down to just below the
-   tires, then faded out over the tire area so it melts into the page.
-   Banner height: the image's full-width height (2000×840 → 42vw), but never
+/* Shows an 840px tall slice of the 2000×1125 image: from just above the sun
+   (y 125) to just below the tires (y 965). The tire area fades out so it melts
+   into the page.
+   Banner height: that slice at full width (2000×840 → 42vw), but never
    more than 62% of the screen height or 900px. When one of those caps kicks
    in (wide screens), the image shrinks to fit and its sides fade out instead
    of the sky being cropped off. */
@@ -201,10 +202,10 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible {
   position: absolute;
   left: 50%;
   bottom: 0;
-  height: calc(var(--banner-h) * 1125 / 840); /* full image; the bottom 285px hang below */
+  height: calc(var(--banner-h) * 1125 / 840); /* full image; the extra hangs outside the banner */
   width: auto;
   max-width: none;
-  transform: translate(-50%, 25.33%);           /* centre it, hide the grid below the tires */
+  transform: translate(-50%, 14.22%);           /* centre it, hide the 160px of grid below the tires */
 }
 /* Screens wider than the image (the height cap kicked in): fade the sides. */
 @media (min-aspect-ratio: 37/25), (min-width: 2144px) {
