@@ -10,7 +10,7 @@ After setup you don't edit files by hand. Go to **app.pagescms.org**, open `wire
 
 - **Products:** add, edit or hide products, upload photos, and set prices for the model file, printed part and sticker versions. Leave a price empty if you don't sell it that way.
 - **FAQ & policies:** the questions and the Shipping / Returns / File license / Privacy text near the bottom of the page. Each policy also gets a link in the footer.
-- **Shop settings:** shop name, email, shipping time and cost, currency, PayPal Client ID and the contact form address.
+- **Shop settings:** shop name, email, shipping time and cost, currency, PayPal Client ID and the contact form address. The logo at the top of the page is a picture (`images/logo-wirefab.webp`), so changing the shop name doesn't change it.
 
 Click **Save** and the live site updates about a minute later.
 

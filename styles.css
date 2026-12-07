@@ -20,7 +20,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+:root { --header-h: 88px; }
+@media (max-width: 760px) { :root { --header-h: 72px; } }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 
 body {
   margin: 0;
@@ -97,18 +99,11 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible {
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
-.brand-logo { height: 44px; width: auto; }
-@media (max-width: 400px) {
-  .brand { gap: 8px; }
-  .brand-logo { height: 26px; }
-}
-@media (max-width: 380px) {
-  .brand { font-size: 0.9375rem; }
-  .brand-logo { height: 24px; }
-}
+.brand { flex: none; }
+.brand-logo { height: calc(var(--header-h) - 16px); width: auto; }
+@media (max-width: 350px) { .brand-logo { height: 46px; } }
 
 .header-actions { display: flex; align-items: center; gap: 24px; }
 
@@ -149,13 +144,13 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible {
 
 .menu-toggle { display: none; }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .header-actions { gap: 8px; }
   .menu-toggle { display: inline-flex; }
   .site-nav {
     display: none;
     position: absolute;
-    top: 64px;
+    top: var(--header-h);
     left: 0;
     right: 0;
     flex-direction: column;
@@ -168,7 +163,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible {
   .site-nav a { padding: 12px 0; color: var(--text); }
 }
 
-/* Small phones: icon-only cart button so the shop name has room.
+/* Small phones: icon-only cart button so the logo has room.
    The word "Cart" is still read out by screen readers. */
 @media (max-width: 400px) {
   .header-btn { padding: 0 11px; }
@@ -626,7 +621,7 @@ code { font-family: var(--mono); font-size: 0.85em; }
   text-transform: uppercase;
 }
 .qa-list { border-top: 1px solid var(--border); }
-.qa { border-bottom: 1px solid var(--border); scroll-margin-top: 80px; /* clear the sticky header */ }
+.qa { border-bottom: 1px solid var(--border); }
 .qa summary {
   display: flex;
   align-items: center;
