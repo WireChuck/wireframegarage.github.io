@@ -1,228 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WireFab MFG — 3D-printed parts &amp; model files</title>
-  <meta name="description" content="3D-printed parts and printable model files for the Mitsubishi Starquest.">
-  <link rel="canonical" href="https://wirefabmfg.net/">
-  <!-- Link previews (Facebook, Messenger, Discord, forums, texts) -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="WireFab MFG">
-  <meta property="og:url" content="https://wirefabmfg.net/">
-  <meta property="og:title" content="WireFab MFG — 3D-printed parts &amp; model files">
-  <meta property="og:description" content="3D-printed parts and printable model files for the Mitsubishi Starquest.">
-  <meta property="og:image" content="https://wirefabmfg.net/images/og-card.jpg?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="WireFab MFG logo over a half-wireframe Starquest on a neon grid at sunset">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#111214">
-  <link rel="icon" href="images/favicon.png?v=2" type="image/png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <!-- Hide the editable parts of the page until data/page.json has been applied (max 3 s) -->
-  <script>document.documentElement.classList.add("page-loading");setTimeout(function(){document.documentElement.classList.remove("page-loading")},3000);</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WireFab MFG — 3D-printed parts &amp; model files</title>
+<meta name="description" content="3D-printed parts and printable model files for the Mitsubishi Starquest.">
+<link rel="canonical" href="https://wirefabmfg.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WireFab MFG">
+<meta property="og:title" content="WireFab MFG — 3D-printed parts &amp; model files">
+<meta property="og:description" content="3D-printed parts and printable model files for the Mitsubishi Starquest.">
+<meta property="og:url" content="https://wirefabmfg.net/">
+<meta property="og:image" content="https://wirefabmfg.net/media/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="media/favicon.png">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=mxir7hyy">
+<style id="theme-vars">:root{--bg:#111214;--surface:#1a1b1e;--surface-2:#232428;--text:#ededee;--muted:#a0a3aa;--border:#2d2f34;--accent:#e5374f;--accent-hover:color-mix(in srgb,var(--accent) 80%,#fff);--accent-text:#fff;--radius:12px;--font-body:"Inter", system-ui, -apple-system, 'Segoe UI', sans-serif;--font-head:"Inter", system-ui, -apple-system, 'Segoe UI', sans-serif;--font-label:"IBM Plex Mono", ui-monospace, Consolas, monospace;--shade:rgba(17,18,20,.8);--text-shadow:0 1px 14px rgba(0,0,0,.8);color-scheme:dark}</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <img id="site-logo" class="brand-logo" data-page src="images/logo-wirefab.webp?v=2" width="800" height="207" alt="WireFab MFG">
-      </a>
-      <div class="header-actions">
-        <nav id="site-nav" class="site-nav">
-          <a href="#shop">Shop</a>
-          <a href="#how">How it works</a>
-          <a href="#custom">Custom parts</a>
-          <a id="nav-help" href="#help">FAQ</a>
-        </nav>
-        <button id="cart-button" class="header-btn" type="button" aria-controls="cart">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
-          <span class="cart-label">Cart</span>
-          <span id="cart-count" class="cart-count" hidden>0</span>
-        </button>
-        <button class="header-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top">
-    <div class="hero-banner">
-      <img id="banner-img" data-page src="images/hero-banner.webp?v=2" width="2000" height="1125" fetchpriority="high"
-        alt="Mitsubishi Starquest, half wireframe 3D model and half real car, on a neon grid at sunset">
-    </div>
-
-    <section class="hero">
-      <div class="container hero-inner">
-        <div data-page>
-          <p id="hero-eyebrow" class="eyebrow">Mitsubishi Starion / Chrysler Conquest · 1982–1990</p>
-          <h1 id="hero-heading">Hard-to-find Starquest parts, printed or ready to print.</h1>
-          <p id="hero-intro" class="lede">Download the model files and print them yourself, or order finished parts printed in high-grade materials built to last. Replacement stickers too.</p>
-          <div class="hero-actions">
-            <a id="hero-shop-btn" class="btn btn-primary" href="#shop">Browse parts</a>
-            <a id="hero-request-btn" class="btn btn-ghost" href="#custom">Request a part</a>
-          </div>
-        </div>
-        <ul id="hero-points" class="hero-points" data-page>
-          <li><strong>Model files</strong><span>STL and STEP, emailed after purchase</span></li>
-          <li><strong>Printed parts</strong><span>High-grade materials built to last</span></li>
-          <li><strong>Made to order</strong><span data-ship-time>Ships in 3–5 business days</span></li>
-          <li><strong>Easy checkout</strong><span>Pay by card or PayPal</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="trust">
-      <div class="container">
-        <div class="card trust" data-page>
-          <span id="trust-label" class="tag">A note on the files</span>
-          <h2 class="trust-title">
-            <svg class="warn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#111214" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#111214"/></svg>
-            <span id="trust-title-text">Built on trust</span>
-            <svg class="warn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#111214" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#111214"/></svg>
-          </h2>
-          <div id="trust-text">
-          <p>The model files here are sold on trust. I spend a painful amount of time designing them, and I share them with the community to make it easier for other owners to keep their Starquests on the road. These cars need the love.</p>
-          <p>If you buy a file, out of respect please <strong>keep the files, and anything you print from them, to yourself</strong>. Don't share, upload or resell them.</p>
-          </div>
-          <p class="trust-sign"><span id="trust-signoff">Thanks for keeping it fair.</span> — <span data-shop-name>WireFab MFG</span></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="shop" class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="shop-heading" data-page>Parts, files &amp; stickers</h2>
-          <p id="result-count" class="muted"></p>
-        </div>
-
-        <div class="toolbar">
-          <div class="segmented" role="group" aria-label="Product type">
-            <button type="button" data-type="all" aria-pressed="true">All</button>
-            <button type="button" data-type="file" aria-pressed="false">Model files</button>
-            <button type="button" data-type="printed" aria-pressed="false">Printed parts</button>
-            <button type="button" data-type="sticker" aria-pressed="false">Stickers</button>
-          </div>
-          <div class="toolbar-right">
-            <select id="category" aria-label="Category">
-              <option value="all">All categories</option>
-            </select>
-            <input id="search" type="search" placeholder="Search parts" aria-label="Search parts">
-          </div>
-        </div>
-
-        <div id="grid" class="grid"></div>
-        <p id="empty" class="empty" hidden>Nothing matches that. Try another filter, or <a href="#custom">ask for a custom part</a>.</p>
-      </div>
-    </section>
-
-    <section id="how" class="section section-alt">
-      <div class="container" data-page>
-        <h2 id="how-heading">How it works</h2>
-        <div id="how-steps" class="steps">
-          <article class="step">
-            <span class="tag">Model files</span>
-            <h3>Print it yourself</h3>
-            <p>Buy the file and we'll email it to you to print on your own machine. Every file comes with recommended material, orientation and settings.</p>
-          </article>
-          <article class="step">
-            <span class="tag">Printed parts</span>
-            <h3>We print and ship it</h3>
-            <p>Parts are printed to order in high-grade materials built to last, whether they go inside the car, out in the sun or near engine heat. Most orders ship within a week.</p>
-          </article>
-          <article class="step">
-            <span class="tag">Fitment</span>
-            <h3>Check before you buy</h3>
-            <p>Each listing shows the years and models it was designed for. Not sure it fits your car? Send a photo and we'll check.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="custom" class="section">
-      <div class="container custom-inner">
-        <div data-page>
-          <h2 id="custom-heading">Need something that isn't listed?</h2>
-          <p id="custom-intro" class="muted">Broken clip, cracked bezel, a trim piece nobody makes anymore — send photos or measurements and we'll quote a custom part or model file.</p>
-          <ul id="custom-checklist" class="checklist">
-            <li>Photos of the part and where it mounts</li>
-            <li>Rough measurements, if you have them</li>
-            <li>Year and model of your car</li>
-          </ul>
-        </div>
-
-        <form id="contact-form" class="card form">
-          <label>Name
-            <input name="name" required autocomplete="name">
-          </label>
-          <label>Email
-            <input name="email" type="email" required autocomplete="email">
-          </label>
-          <label>Subject
-            <input id="subject" name="subject" placeholder="e.g. Rear hatch trim clip">
-          </label>
-          <label>Details
-            <textarea id="message" name="message" rows="5" required></textarea>
-          </label>
-          <button class="btn btn-primary" type="submit">Send request</button>
-          <p id="form-status" class="form-status" role="status"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- Filled in from data/help.json -->
-    <section id="help" class="section section-alt">
-      <div class="container">
-        <h2>FAQ &amp; policies</h2>
-        <div class="help-grid">
-          <div id="faq-group">
-            <h3 class="help-title">Questions</h3>
-            <div id="faq-list" class="qa-list"></div>
-          </div>
-          <div id="policy-group">
-            <h3 class="help-title">Policies</h3>
-            <div id="policy-list" class="qa-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> <span data-shop-name>WireFab MFG</span> · <a id="footer-email" href="#"></a></p>
-      <nav id="footer-links" class="footer-links" aria-label="Help and policies"></nav>
-      <p id="footer-note" class="muted footer-note" data-page>Independent shop. Not affiliated with or endorsed by Mitsubishi Motors.</p>
-    </div>
-  </footer>
-
-  <dialog id="product-dialog" class="dialog" aria-labelledby="dialog-title">
-    <div id="dialog-body"></div>
-  </dialog>
-
-  <div id="cart-backdrop" class="backdrop" hidden></div>
-  <aside id="cart" class="drawer" role="dialog" aria-labelledby="cart-title" hidden>
-    <div class="drawer-head">
-      <h2 id="cart-title">Your cart</h2>
-      <button id="cart-close" class="icon-btn" type="button" aria-label="Close cart">×</button>
-    </div>
-    <div id="cart-body" class="drawer-body"></div>
-    <div id="cart-foot" class="drawer-foot" hidden>
-      <dl class="totals">
-        <div><dt>Subtotal</dt><dd id="cart-subtotal"></dd></div>
-        <div><dt>Shipping</dt><dd id="cart-shipping"></dd></div>
-        <div class="totals-total"><dt>Total</dt><dd id="cart-total"></dd></div>
-      </dl>
-      <div id="checkout"></div>
-      <p id="checkout-note" class="checkout-note" role="status"></p>
-    </div>
-  </aside>
-
-  <script src="app.js?v=6"></script>
+<header class="site-header" data-section="__header" style="--header-h:76px"><div class="container header-inner"><a class="brand" href="#top"><img class="brand-logo" src="media/logo-wirefab.webp" alt="WireFab MFG" style="--logo-h:58px"></a><div class="header-actions"><nav class="site-nav"><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#custom">Custom parts</a><a href="#help">FAQ</a></nav><button class="header-btn cart-button" type="button" aria-controls="cart"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="cart-label">Cart</span><span class="cart-count" hidden>0</span></button><button class="header-btn menu-toggle" type="button" aria-expanded="false">Menu</button></div></div></header><main id="top"><section class="sec sec-hero" data-section="smxiqvmzleyeb"><div class="hero-banner" data-trim-top="11.1" data-trim-bottom="14.2"><img src="media/hero-banner.webp" alt="Mitsubishi Starquest, half wireframe 3D model and half real car, on a neon grid at sunset" fetchpriority="high"></div><div class="hero has-banner"><div class="container hero-inner"><div class="hero-text"><p class="eyebrow">Mitsubishi Starion / Chrysler Conquest · 1982–1990</p><h1>Hard-to-find Starquest parts, printed or ready to print.</h1><p class="lede">Download the model files and print them yourself, or order finished parts printed in high-grade materials built to last. Replacement stickers too.</p><div class="hero-actions"><a class="btn btn-primary" href="#shop">Browse parts</a><a class="btn btn-ghost" href="#custom">Request a part</a></div></div><ul class="hero-points"><li><strong>Model files</strong><span>STL and STEP, emailed after purchase</span></li><li><strong>Printed parts</strong><span>High-grade materials built to last</span></li><li><strong>Made to order</strong><span>Ships in 3–5 business days</span></li><li><strong>Easy checkout</strong><span>Pay by card or PayPal</span></li></ul></div></div></section><section class="sec sec-note" id="trust" data-section="smxiqvmzl7avv"><div class="container"><div class="card note"><span class="tag">A note on the files</span><h2 class="note-title"><svg class="warn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#111214" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#111214"/></svg><span>Built on trust</span><svg class="warn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#111214" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#111214"/></svg></h2><div class="rich"><p>The model files here are sold on trust. I spend a painful amount of time designing them, and I share them with the community to make it easier for other owners to keep their Starquests on the road. These cars need the love.</p><p>If you buy a file, out of respect please <strong>keep the files, and anything you print from them, to yourself</strong>. Don&#39;t share, upload or resell them.</p></div><p class="note-sign"><span>Thanks for keeping it fair.</span> — WireFab MFG</p></div></div></section><section class="sec sec-products sec-products" id="shop" data-section="smxiqvmzllbp8"><div class="container"><div class="section-head"><h2>Parts, files &amp; stickers</h2><p class="muted result-count">11 items</p></div><div class="toolbar"><div class="segmented" role="group" aria-label="Product type"><button type="button" data-type="all" aria-pressed="true">All</button><button type="button" data-type="file" aria-pressed="false">Model files</button><button type="button" data-type="printed" aria-pressed="false">Printed parts</button><button type="button" data-type="sticker" aria-pressed="false">Stickers</button></div><div class="toolbar-right"><select class="category" aria-label="Category"><option value="all">All categories</option><option value="Interior">Interior</option><option value="Exterior">Exterior</option><option value="Engine bay">Engine bay</option><option value="Display">Display</option><option value="Decals">Decals</option></select><input class="search" type="search" placeholder="Search" aria-label="Search products"></div></div><div class="grid"><article class="card product" data-product="a-pillar-gauge-pod" data-index="0" data-kinds="file printed" data-category="Interior" data-text="a-pillar gauge pod interior all years · lhd dual 52mm gauge pod that replaces the driver-side a-pillar trim. angled toward the driver so boost and afr are easy to read."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Interior</span></div><div class="product-body"><p class="tag product-cat">Interior</p><h3><a class="product-link" href="?part=a-pillar-gauge-pod">A-Pillar Gauge Pod</a></h3><p class="product-fit">All years · LHD</p><div class="chips"><span class="chip"><span>File</span>$8</span><span class="chip"><span>Printed</span>$45</span></div></div></article><article class="card product" data-product="center-vent-louver-set" data-index="1" data-kinds="file printed" data-category="Interior" data-text="center vent louver set interior 1982–1989 replacement louvers for the center dash vents. the originals get brittle with age and snap — these clip straight in."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Interior</span></div><div class="product-body"><p class="tag product-cat">Interior</p><h3><a class="product-link" href="?part=center-vent-louver-set">Center Vent Louver Set</a></h3><p class="product-fit">1982–1989</p><div class="chips"><span class="chip"><span>File</span>$5</span><span class="chip"><span>Printed</span>$24</span></div></div></article><article class="card product" data-product="door-lock-knobs-pair" data-index="2" data-kinds="file printed" data-category="Interior" data-text="door lock knobs (pair) interior all years simple, clean replacements for cracked or missing door lock knobs."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Interior</span></div><div class="product-body"><p class="tag product-cat">Interior</p><h3><a class="product-link" href="?part=door-lock-knobs-pair">Door Lock Knobs (pair)</a></h3><p class="product-fit">All years</p><div class="chips"><span class="chip"><span>File</span>$3</span><span class="chip"><span>Printed</span>$12</span></div></div></article><article class="card product" data-product="shift-boot-trim-ring" data-index="3" data-kinds="file printed" data-category="Interior" data-text="shift boot trim ring interior 5-speed manual holds the shift boot to the console. slightly thicker than stock so it doesn&#39;t flex loose over time."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Interior</span></div><div class="product-body"><p class="tag product-cat">Interior</p><h3><a class="product-link" href="?part=shift-boot-trim-ring">Shift Boot Trim Ring</a></h3><p class="product-fit">5-speed manual</p><div class="chips"><span class="chip"><span>File</span>$4</span><span class="chip"><span>Printed</span>$22</span></div></div></article><article class="card product" data-product="hood-scoop-mesh-insert" data-index="4" data-kinds="file printed" data-category="Exterior" data-text="hood scoop mesh insert exterior all years honeycomb insert for the hood scoop opening. keeps leaves and debris out without blocking airflow."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Exterior</span></div><div class="product-body"><p class="tag product-cat">Exterior</p><h3><a class="product-link" href="?part=hood-scoop-mesh-insert">Hood Scoop Mesh Insert</a></h3><p class="product-fit">All years</p><div class="chips"><span class="chip"><span>File</span>$6</span><span class="chip"><span>Printed</span>$34</span></div></div></article><article class="card product" data-product="license-plate-light-housing" data-index="5" data-kinds="file printed" data-category="Exterior" data-text="license plate light housing exterior 1982–1989 replacement housing for the rear plate light. takes the stock bulb and lens."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Exterior</span></div><div class="product-body"><p class="tag product-cat">Exterior</p><h3><a class="product-link" href="?part=license-plate-light-housing">License Plate Light Housing</a></h3><p class="product-fit">1982–1989</p><div class="chips"><span class="chip"><span>File</span>$4</span><span class="chip"><span>Printed</span>$18</span></div></div></article><article class="card product" data-product="intercooler-pipe-bracket" data-index="6" data-kinds="printed" data-category="Engine bay" data-text="intercooler pipe bracket engine bay intercooled turbo models support bracket for the intercooler piping. printed only — it sits near engine heat and needs a high-temp material."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Engine bay</span></div><div class="product-body"><p class="tag product-cat">Engine bay</p><h3><a class="product-link" href="?part=intercooler-pipe-bracket">Intercooler Pipe Bracket</a></h3><p class="product-fit">Intercooled turbo models</p><div class="chips"><span class="chip"><span>Printed</span>$38</span></div></div></article><article class="card product" data-product="relay-box-cover-clips-6" data-index="7" data-kinds="file printed" data-category="Engine bay" data-text="relay box cover clips (6) engine bay all years the little clips that always break when you open the relay box. set of six."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Engine bay</span></div><div class="product-body"><p class="tag product-cat">Engine bay</p><h3><a class="product-link" href="?part=relay-box-cover-clips-6">Relay Box Cover Clips (6)</a></h3><p class="product-fit">All years</p><div class="chips"><span class="chip"><span>File</span>$2</span><span class="chip"><span>Printed</span>$9</span></div></div></article><article class="card product" data-product="1-24-starquest-desk-model" data-index="8" data-kinds="file" data-category="Display" data-text="1:24 starquest desk model display display model multi-part 1:24 scale body and wheels, split so it prints cleanly and is easy to paint."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Display</span></div><div class="product-body"><p class="tag product-cat">Display</p><h3><a class="product-link" href="?part=1-24-starquest-desk-model">1:24 Starquest Desk Model</a></h3><p class="product-fit">Display model</p><div class="chips"><span class="chip"><span>File</span>$15</span></div></div></article><article class="card product" data-product="fuse-box-diagram-label" data-index="9" data-kinds="sticker" data-category="Decals" data-text="fuse box diagram label decals all years reproduction fuse layout label for the inside of the fuse box cover. the originals fade until they&#39;re unreadable."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Decals</span></div><div class="product-body"><p class="tag product-cat">Decals</p><h3><a class="product-link" href="?part=fuse-box-diagram-label">Fuse Box Diagram Label</a></h3><p class="product-fit">All years</p><div class="chips"><span class="chip"><span>Sticker</span>$7</span></div></div></article><article class="card product" data-product="wirefab-mfg-logo-sticker" data-index="10" data-kinds="sticker" data-category="Decals" data-text="wirefab mfg logo sticker decals fits anything the shop logo as a weatherproof vinyl sticker, for the rear glass, toolbox or printer."><div class="product-media placeholder" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 4 42 14v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg><span>Decals</span></div><div class="product-body"><p class="tag product-cat">Decals</p><h3><a class="product-link" href="?part=wirefab-mfg-logo-sticker">WireFab MFG Logo Sticker</a></h3><p class="product-fit">Fits anything</p><div class="chips"><span class="chip"><span>Sticker</span>$4</span></div></div></article></div><p class="empty" hidden>Nothing matches that. Try another filter.</p></div></section><section class="sec sec-cards sec-alt" id="how" data-section="smxiqvmzli8fk"><div class="container"><h2>How it works</h2><div class="steps"><article class="step"><span class="tag">Model files</span><h3>Print it yourself</h3><p>Buy the file and we&#39;ll email it to you to print on your own machine. Every file comes with recommended material, orientation and settings.</p></article><article class="step"><span class="tag">Printed parts</span><h3>We print and ship it</h3><p>Parts are printed to order in high-grade materials built to last, whether they go inside the car, out in the sun or near engine heat. Most orders ship within a week.</p></article><article class="step"><span class="tag">Fitment</span><h3>Check before you buy</h3><p>Each listing shows the years and models it was designed for. Not sure it fits your car? Send a photo and we&#39;ll check.</p></article></div></div></section><section class="sec sec-contact" id="custom" data-section="smxiqvmzltcdx"><div class="container custom-inner"><div><h2>Need something that isn&#39;t listed?</h2><p class="muted">Broken clip, cracked bezel, a trim piece nobody makes anymore — send photos or measurements and we&#39;ll quote a custom part or model file.</p><ul class="checklist"><li>Photos of the part and where it mounts</li><li>Rough measurements, if you have them</li><li>Year and model of your car</li></ul></div><form class="card form contact-form"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Subject<input name="subject" placeholder="e.g. Rear hatch trim clip"></label><label>Details<textarea name="message" rows="5" required></textarea></label><button class="btn btn-primary" type="submit">Send request</button><p class="form-status" role="status"></p></form></div></section><section class="sec sec-faq sec-alt" id="help" data-section="smxiqvmzlz01i"><div class="container"><h2>FAQ &amp; policies</h2><div class="help-grid"><div><h3 class="help-title">Questions</h3><div class="qa-list"><details class="qa"><summary>Will this fit my car?</summary><div class="qa-body"><p>Each listing shows the years and models it was made for. The car was sold by Mitsubishi and by Chrysler, Dodge and Plymouth, and most parts fit every version. Narrowbody and widebody cars differ in a few body parts, so check the fitment line.</p><p>Not sure? Send a photo through the custom parts form and we&#39;ll check.</p></div></details><details class="qa"><summary>How do I get my model files?</summary><div class="qa-body"><p>After you pay, we email the files to the address on your order, usually within a day. If they haven&#39;t arrived, check your spam folder, then email <a href="mailto:hello@example.com">hello@example.com</a>.</p></div></details><details class="qa"><summary>What should I print the files in?</summary><div class="qa-body"><p>Every file comes with the material, print orientation and settings we recommend. Parts that sit near engine heat or out in the sun need a heat- or UV-resistant material, and the notes say so.</p></div></details><details class="qa"><summary>Can I sell parts printed from your files?</summary><div class="qa-body"><p>No. The files are for your own cars. Print as many as you need, but please don&#39;t sell the prints or share the files. See the file license below.</p></div></details><details class="qa"><summary>How long does shipping take?</summary><div class="qa-body"><p>Printed parts and stickers are made to order, and each order ships in 3–5 business days. Shipping is a flat $8 per order, and we email tracking once it&#39;s on the way.</p></div></details><details class="qa"><summary>Can you make a part that isn&#39;t listed?</summary><div class="qa-body"><p>Often, yes. Send photos and rough measurements through the custom parts form and we&#39;ll quote a printed part or a model file.</p></div></details></div></div><div><h3 class="help-title">Policies</h3><div class="qa-list"><details class="qa" id="shipping"><summary>Shipping</summary><div class="qa-body"><p>Printed parts and stickers are made to order, and each order ships in 3–5 business days. Shipping is a flat $8 per order, however many items are in it. Model files are emailed, so they have no shipping.</p><p>We currently ship within the US. For anywhere else, email <a href="mailto:hello@example.com">hello@example.com</a> before ordering and we&#39;ll work out a price.</p></div></details><details class="qa" id="returns-refunds"><summary>Returns &amp; refunds</summary><div class="qa-body"><p>Model files are digital, so they can&#39;t be returned once they&#39;ve been sent. If a file is broken or isn&#39;t what the listing describes, email us and we&#39;ll fix it or refund you.</p><p>If a printed part or sticker arrives damaged, or doesn&#39;t fit a car the listing says it fits, email <a href="mailto:hello@example.com">hello@example.com</a> within 30 days with a photo. We&#39;ll send a replacement or refund you.</p></div></details><details class="qa" id="file-license"><summary>File license</summary><div class="qa-body"><p>When you buy a model file, you can:</p><ul><li>print it as many times as you like for your own cars</li><li>change it to suit your own car</li></ul><p>You can&#39;t:</p><ul><li>share, upload or resell the file, or a changed version of it</li><li>sell parts printed from it</li></ul><p>The designs take a lot of work, so thanks for respecting this.</p></div></details><details class="qa" id="privacy"><summary>Privacy</summary><div class="qa-body"><p>We only use your name, email and address to fill your order and reply to you. Payments are handled by PayPal, so we never see your card details. Your cart is saved in your own browser, and the site has no ad trackers.</p></div></details></div></div></div></div></section></main><footer class="site-footer" data-section="__footer"><div class="container footer-inner"><p>© 2026 WireFab MFG · <a href="mailto:hello@example.com">hello@example.com</a></p><nav class="footer-links" aria-label="Help and policies"><a href="#help">FAQ</a><a href="#shipping">Shipping</a><a href="#returns-refunds">Returns &amp; refunds</a><a href="#file-license">File license</a><a href="#privacy">Privacy</a></nav><p class="muted footer-note">Independent shop. Not affiliated with or endorsed by Mitsubishi Motors.</p></div></footer>
+<dialog class="dialog product-dialog" aria-labelledby="dialog-title"><div class="dialog-body"></div></dialog>
+<div class="backdrop cart-backdrop" hidden></div>
+<aside id="cart" class="drawer" role="dialog" aria-labelledby="cart-title" hidden>
+  <div class="drawer-head"><h2 id="cart-title">Your cart</h2><button class="icon-btn cart-close" type="button" aria-label="Close cart">×</button></div>
+  <div class="drawer-body cart-body"></div>
+  <div class="drawer-foot cart-foot" hidden>
+    <dl class="totals"><div><dt>Subtotal</dt><dd class="cart-subtotal"></dd></div><div><dt>Shipping</dt><dd class="cart-shipping"></dd></div><div class="totals-total"><dt>Total</dt><dd class="cart-total"></dd></div></dl>
+    <div class="checkout"></div><p class="checkout-note" role="status"></p>
+  </div>
+</aside><script type="application/json" id="site-data">{"edit":false,"siteName":"WireFab MFG","email":"hello@example.com","formEndpoint":"","store":{"currency":"USD","shippingCost":8,"shipTime":"ships in 3–5 business days","paypalClientId":"","products":[{"id":"a-pillar-gauge-pod","index":0,"name":"A-Pillar Gauge Pod","hidden":false,"category":"Interior","fitment":"All years · LHD","description":"Dual 52mm gauge pod that replaces the driver-side A-pillar trim. Angled toward the driver so boost and AFR are easy to read.","notes":["Fits standard 52mm gauges","Mounts with the factory trim screws","File includes print orientation and support notes"],"photos":[],"file":{"price":8,"formats":"STL, STEP"},"printed":{"price":45,"material":"High-grade material built to last, matte black"},"sticker":null},{"id":"center-vent-louver-set","index":1,"name":"Center Vent Louver Set","hidden":false,"category":"Interior","fitment":"1982–1989","description":"Replacement louvers for the center dash vents. The originals get brittle with age and snap — these clip straight in.","notes":["Set of 2 vents","Printed in two pieces for a clean pivot"],"photos":[],"file":{"price":5,"formats":"STL"},"printed":{"price":24,"material":"High-grade material built to last, black"},"sticker":null},{"id":"door-lock-knobs-pair","index":2,"name":"Door Lock Knobs (pair)","hidden":false,"category":"Interior","fitment":"All years","description":"Simple, clean replacements for cracked or missing door lock knobs.","notes":["Threaded to match the factory rod","Available in black or grey"],"photos":[],"file":{"price":3,"formats":"STL"},"printed":{"price":12,"material":"High-grade material built to last"},"sticker":null},{"id":"shift-boot-trim-ring","index":3,"name":"Shift Boot Trim Ring","hidden":false,"category":"Interior","fitment":"5-speed manual","description":"Holds the shift boot to the console. Slightly thicker than stock so it doesn't flex loose over time.","notes":["Reuses the factory boot","Hidden screw mounting"],"photos":[],"file":{"price":4,"formats":"STL, STEP"},"printed":{"price":22,"material":"High-grade material built to last, matte black"},"sticker":null},{"id":"hood-scoop-mesh-insert","index":4,"name":"Hood Scoop Mesh Insert","hidden":false,"category":"Exterior","fitment":"All years","description":"Honeycomb insert for the hood scoop opening. Keeps leaves and debris out without blocking airflow.","notes":["UV-stable material for outdoor use","Press fit, no drilling"],"photos":[],"file":{"price":6,"formats":"STL"},"printed":{"price":34,"material":"High-grade UV-stable material built to last"},"sticker":null},{"id":"license-plate-light-housing","index":5,"name":"License Plate Light Housing","hidden":false,"category":"Exterior","fitment":"1982–1989","description":"Replacement housing for the rear plate light. Takes the stock bulb and lens.","notes":["Sold as a single housing","Gasket groove included"],"photos":[],"file":{"price":4,"formats":"STL"},"printed":{"price":18,"material":"High-grade material built to last, black"},"sticker":null},{"id":"intercooler-pipe-bracket","index":6,"name":"Intercooler Pipe Bracket","hidden":false,"category":"Engine bay","fitment":"Intercooled turbo models","description":"Support bracket for the intercooler piping. Printed only — it sits near engine heat and needs a high-temp material.","notes":["Carbon-fibre reinforced","Includes stainless hardware"],"photos":[],"file":null,"printed":{"price":38,"material":"High-grade carbon-fibre material built to last"},"sticker":null},{"id":"relay-box-cover-clips-6","index":7,"name":"Relay Box Cover Clips (6)","hidden":false,"category":"Engine bay","fitment":"All years","description":"The little clips that always break when you open the relay box. Set of six.","notes":["Slightly stronger than stock","Print a spare set — they're tiny"],"photos":[],"file":{"price":2,"formats":"STL"},"printed":{"price":9,"material":"High-grade material built to last"},"sticker":null},{"id":"1-24-starquest-desk-model","index":8,"name":"1:24 Starquest Desk Model","hidden":false,"category":"Display","fitment":"Display model","description":"Multi-part 1:24 scale body and wheels, split so it prints cleanly and is easy to paint.","notes":["Body, wheels and base as separate parts","Narrowbody and widebody versions"],"photos":[],"file":{"price":15,"formats":"STL"},"printed":null,"sticker":null},{"id":"fuse-box-diagram-label","index":9,"name":"Fuse Box Diagram Label","hidden":false,"category":"Decals","fitment":"All years","description":"Reproduction fuse layout label for the inside of the fuse box cover. The originals fade until they're unreadable.","notes":["Printed on white vinyl with a clear laminate","Pre-cut to the original shape"],"photos":[],"file":null,"printed":null,"sticker":{"price":7,"details":"Laminated vinyl, pre-cut"}},{"id":"wirefab-mfg-logo-sticker","index":10,"name":"WireFab MFG Logo Sticker","hidden":false,"category":"Decals","fitment":"Fits anything","description":"The shop logo as a weatherproof vinyl sticker, for the rear glass, toolbox or printer.","notes":["About 5 in wide","Outdoor-rated vinyl"],"photos":[],"file":null,"printed":null,"sticker":{"price":4,"details":"Weatherproof vinyl, about 5 in wide"}}]}}</script>
+<script src="assets/site.js?v=mxir7hyy"></script>
 </body>
 </html>

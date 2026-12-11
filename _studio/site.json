@@ -1,0 +1,495 @@
+{
+  "format": "site-studio/1",
+  "settings": {
+    "name": "WireFab MFG",
+    "title": "WireFab MFG — 3D-printed parts & model files",
+    "description": "3D-printed parts and printable model files for the Mitsubishi Starquest.",
+    "domain": "wirefabmfg.net",
+    "email": "hello@example.com",
+    "formEndpoint": "",
+    "favicon": "media/favicon.png",
+    "ogImage": "media/og-card.jpg",
+    "language": "en",
+    "touchIcon": "media/apple-touch-icon.png"
+  },
+  "theme": {
+    "preset": "neon-night",
+    "colors": {
+      "accent": "#e5374f"
+    },
+    "fonts": {}
+  },
+  "header": {
+    "logo": "media/logo-wirefab.webp",
+    "logoAlt": "WireFab MFG",
+    "logoHeight": 58,
+    "nav": [
+      {
+        "label": "Shop",
+        "link": "#shop"
+      },
+      {
+        "label": "How it works",
+        "link": "#how"
+      },
+      {
+        "label": "Custom parts",
+        "link": "#custom"
+      },
+      {
+        "label": "FAQ",
+        "link": "#help"
+      }
+    ]
+  },
+  "footer": {
+    "note": "Independent shop. Not affiliated with or endorsed by Mitsubishi Motors.",
+    "showEmail": true
+  },
+  "pages": [
+    {
+      "id": "home",
+      "title": "Home",
+      "slug": "",
+      "inMenu": true,
+      "seoTitle": "",
+      "seoDescription": "",
+      "sections": [
+        {
+          "id": "smxiqvmzleyeb",
+          "type": "hero",
+          "image": "media/hero-banner.webp",
+          "imageAlt": "Mitsubishi Starquest, half wireframe 3D model and half real car, on a neon grid at sunset",
+          "trimTop": 11.1,
+          "trimBottom": 14.2,
+          "eyebrow": "Mitsubishi Starion / Chrysler Conquest · 1982–1990",
+          "heading": "Hard-to-find Starquest parts, printed or ready to print.",
+          "intro": "Download the model files and print them yourself, or order finished parts printed in high-grade materials built to last. Replacement stickers too.",
+          "button1Label": "Browse parts",
+          "button1Link": "#shop",
+          "button2Label": "Request a part",
+          "button2Link": "#custom",
+          "points": [
+            {
+              "title": "Model files",
+              "text": "STL and STEP, emailed after purchase"
+            },
+            {
+              "title": "Printed parts",
+              "text": "High-grade materials built to last"
+            },
+            {
+              "title": "Made to order",
+              "text": "{shipTime}"
+            },
+            {
+              "title": "Easy checkout",
+              "text": "Pay by card or PayPal"
+            }
+          ]
+        },
+        {
+          "id": "smxiqvmzl7avv",
+          "type": "note",
+          "label": "A note on the files",
+          "title": "Built on trust",
+          "warnings": true,
+          "text": "The model files here are sold on trust. I spend a painful amount of time designing them, and I share them with the community to make it easier for other owners to keep their Starquests on the road. These cars need the love.\n\nIf you buy a file, out of respect please **keep the files, and anything you print from them, to yourself**. Don't share, upload or resell them.",
+          "signoff": "Thanks for keeping it fair.",
+          "addSiteName": true,
+          "anchor": "trust"
+        },
+        {
+          "id": "smxiqvmzllbp8",
+          "type": "products",
+          "heading": "Parts, files & stickers",
+          "showFilters": true,
+          "category": "all",
+          "background": "default",
+          "anchor": "shop"
+        },
+        {
+          "id": "smxiqvmzli8fk",
+          "type": "cards",
+          "heading": "How it works",
+          "intro": "",
+          "items": [
+            {
+              "label": "Model files",
+              "title": "Print it yourself",
+              "text": "Buy the file and we'll email it to you to print on your own machine. Every file comes with recommended material, orientation and settings."
+            },
+            {
+              "label": "Printed parts",
+              "title": "We print and ship it",
+              "text": "Parts are printed to order in high-grade materials built to last, whether they go inside the car, out in the sun or near engine heat. Most orders ship within a week."
+            },
+            {
+              "label": "Fitment",
+              "title": "Check before you buy",
+              "text": "Each listing shows the years and models it was designed for. Not sure it fits your car? Send a photo and we'll check."
+            }
+          ],
+          "background": "alt",
+          "anchor": "how"
+        },
+        {
+          "id": "smxiqvmzltcdx",
+          "type": "contact",
+          "heading": "Need something that isn't listed?",
+          "intro": "Broken clip, cracked bezel, a trim piece nobody makes anymore — send photos or measurements and we'll quote a custom part or model file.",
+          "checklist": [
+            {
+              "text": "Photos of the part and where it mounts"
+            },
+            {
+              "text": "Rough measurements, if you have them"
+            },
+            {
+              "text": "Year and model of your car"
+            }
+          ],
+          "buttonLabel": "Send request",
+          "subjectHint": "e.g. Rear hatch trim clip",
+          "background": "default",
+          "anchor": "custom"
+        },
+        {
+          "id": "smxiqvmzlz01i",
+          "type": "faq",
+          "heading": "FAQ & policies",
+          "questionsTitle": "Questions",
+          "questions": [
+            {
+              "question": "Will this fit my car?",
+              "answer": "Each listing shows the years and models it was made for. The car was sold by Mitsubishi and by Chrysler, Dodge and Plymouth, and most parts fit every version. Narrowbody and widebody cars differ in a few body parts, so check the fitment line.\n\nNot sure? Send a photo through the custom parts form and we'll check."
+            },
+            {
+              "question": "How do I get my model files?",
+              "answer": "After you pay, we email the files to the address on your order, usually within a day. If they haven't arrived, check your spam folder, then email {email}."
+            },
+            {
+              "question": "What should I print the files in?",
+              "answer": "Every file comes with the material, print orientation and settings we recommend. Parts that sit near engine heat or out in the sun need a heat- or UV-resistant material, and the notes say so."
+            },
+            {
+              "question": "Can I sell parts printed from your files?",
+              "answer": "No. The files are for your own cars. Print as many as you need, but please don't sell the prints or share the files. See the file license below."
+            },
+            {
+              "question": "How long does shipping take?",
+              "answer": "Printed parts and stickers are made to order, and each order {shipTime}. Shipping is a flat {shipping} per order, and we email tracking once it's on the way."
+            },
+            {
+              "question": "Can you make a part that isn't listed?",
+              "answer": "Often, yes. Send photos and rough measurements through the custom parts form and we'll quote a printed part or a model file."
+            }
+          ],
+          "policiesTitle": "Policies",
+          "policies": [
+            {
+              "title": "Shipping",
+              "body": "Printed parts and stickers are made to order, and each order {shipTime}. Shipping is a flat {shipping} per order, however many items are in it. Model files are emailed, so they have no shipping.\n\nWe currently ship within the US. For anywhere else, email {email} before ordering and we'll work out a price.",
+              "footer": true
+            },
+            {
+              "title": "Returns & refunds",
+              "body": "Model files are digital, so they can't be returned once they've been sent. If a file is broken or isn't what the listing describes, email us and we'll fix it or refund you.\n\nIf a printed part or sticker arrives damaged, or doesn't fit a car the listing says it fits, email {email} within 30 days with a photo. We'll send a replacement or refund you.",
+              "footer": true
+            },
+            {
+              "title": "File license",
+              "body": "When you buy a model file, you can:\n- print it as many times as you like for your own cars\n- change it to suit your own car\n\nYou can't:\n- share, upload or resell the file, or a changed version of it\n- sell parts printed from it\n\nThe designs take a lot of work, so thanks for respecting this.",
+              "footer": true
+            },
+            {
+              "title": "Privacy",
+              "body": "We only use your name, email and address to fill your order and reply to you. Payments are handled by PayPal, so we never see your card details. Your cart is saved in your own browser, and the site has no ad trackers.",
+              "footer": true
+            }
+          ],
+          "background": "alt",
+          "anchor": "help"
+        }
+      ]
+    }
+  ],
+  "store": {
+    "enabled": true,
+    "currency": "USD",
+    "shippingCost": 8,
+    "shipTime": "ships in 3–5 business days",
+    "paypalClientId": "",
+    "products": [
+      {
+        "name": "A-Pillar Gauge Pod",
+        "hidden": false,
+        "category": "Interior",
+        "fitment": "All years · LHD",
+        "description": "Dual 52mm gauge pod that replaces the driver-side A-pillar trim. Angled toward the driver so boost and AFR are easy to read.",
+        "notes": [
+          "Fits standard 52mm gauges",
+          "Mounts with the factory trim screws",
+          "File includes print orientation and support notes"
+        ],
+        "photos": [],
+        "file": {
+          "price": 8,
+          "formats": "STL, STEP"
+        },
+        "printed": {
+          "price": 45,
+          "material": "High-grade material built to last, matte black"
+        },
+        "sticker": {
+          "price": null,
+          "details": ""
+        }
+      },
+      {
+        "name": "Center Vent Louver Set",
+        "hidden": false,
+        "category": "Interior",
+        "fitment": "1982–1989",
+        "description": "Replacement louvers for the center dash vents. The originals get brittle with age and snap — these clip straight in.",
+        "notes": [
+          "Set of 2 vents",
+          "Printed in two pieces for a clean pivot"
+        ],
+        "photos": [],
+        "file": {
+          "price": 5,
+          "formats": "STL"
+        },
+        "printed": {
+          "price": 24,
+          "material": "High-grade material built to last, black"
+        },
+        "sticker": {
+          "price": null,
+          "details": ""
+        }
+      },
+      {
+        "name": "Door Lock Knobs (pair)",
+        "hidden": false,
+        "category": "Interior",
+        "fitment": "All years",
+        "description": "Simple, clean replacements for cracked or missing door lock knobs.",
+        "notes": [
+          "Threaded to match the factory rod",
+          "Available in black or grey"
+        ],
+        "photos": [],
+        "file": {
+          "price": 3,
+          "formats": "STL"
+        },
+        "printed": {
+          "price": 12,
+          "material": "High-grade material built to last"
+        },
+        "sticker": {
+          "price": null,
+          "details": ""
+        }
+      },
+      {
+        "name": "Shift Boot Trim Ring",
+        "hidden": false,
+        "category": "Interior",
+        "fitment": "5-speed manual",
+        "description": "Holds the shift boot to the console. Slightly thicker than stock so it doesn't flex loose over time.",
+        "notes": [
+          "Reuses the factory boot",
+          "Hidden screw mounting"
+        ],
+        "photos": [],
+        "file": {
+          "price": 4,
+          "formats": "STL, STEP"
+        },
+        "printed": {
+          "price": 22,
+          "material": "High-grade material built to last, matte black"
+        },
+        "sticker": {
+          "price": null,
+          "details": ""
+        }
+      },
+      {
+        "name": "Hood Scoop Mesh Insert",
+        "hidden": false,
+        "category": "Exterior",
+        "fitment": "All years",
+        "description": "Honeycomb insert for the hood scoop opening. Keeps leaves and debris out without blocking airflow.",
+        "notes": [
+          "UV-stable material for outdoor use",
+          "Press fit, no drilling"
+        ],
+        "photos": [],
+        "file": {
+          "price": 6,
+          "formats": "STL"
+        },
+        "printed": {
+          "price": 34,
+          "material": "High-grade UV-stable material built to last"
+        },
+        "sticker": {
+          "price": null,
+          "details": ""
+        }
+      },
+      {
+        "name": "License Plate Light Housing",
+        "hidden": false,
+        "category": "Exterior",
+        "fitment": "1982–1989",
+        "description": "Replacement housing for the rear plate light. Takes the stock bulb and lens.",
+        "notes": [
+          "Sold as a single housing",
+          "Gasket groove included"
+        ],
+        "photos": [],
+        "file": {
+          "price": 4,
+          "formats": "STL"
+        },
+        "printed": {
+          "price": 18,
+          "material": "High-grade material built to last, black"
+        },
+        "sticker": {
+          "price": null,
+          "details": ""
+        }
+      },
+      {
+        "name": "Intercooler Pipe Bracket",
+        "hidden": false,
+        "category": "Engine bay",
+        "fitment": "Intercooled turbo models",
+        "description": "Support bracket for the intercooler piping. Printed only — it sits near engine heat and needs a high-temp material.",
+        "notes": [
+          "Carbon-fibre reinforced",
+          "Includes stainless hardware"
+        ],
+        "photos": [],
+        "file": {
+          "price": null,
+          "formats": ""
+        },
+        "printed": {
+          "price": 38,
+          "material": "High-grade carbon-fibre material built to last"
+        },
+        "sticker": {
+          "price": null,
+          "details": ""
+        }
+      },
+      {
+        "name": "Relay Box Cover Clips (6)",
+        "hidden": false,
+        "category": "Engine bay",
+        "fitment": "All years",
+        "description": "The little clips that always break when you open the relay box. Set of six.",
+        "notes": [
+          "Slightly stronger than stock",
+          "Print a spare set — they're tiny"
+        ],
+        "photos": [],
+        "file": {
+          "price": 2,
+          "formats": "STL"
+        },
+        "printed": {
+          "price": 9,
+          "material": "High-grade material built to last"
+        },
+        "sticker": {
+          "price": null,
+          "details": ""
+        }
+      },
+      {
+        "name": "1:24 Starquest Desk Model",
+        "hidden": false,
+        "category": "Display",
+        "fitment": "Display model",
+        "description": "Multi-part 1:24 scale body and wheels, split so it prints cleanly and is easy to paint.",
+        "notes": [
+          "Body, wheels and base as separate parts",
+          "Narrowbody and widebody versions"
+        ],
+        "photos": [],
+        "file": {
+          "price": 15,
+          "formats": "STL"
+        },
+        "printed": {
+          "price": null,
+          "material": ""
+        },
+        "sticker": {
+          "price": null,
+          "details": ""
+        }
+      },
+      {
+        "name": "Fuse Box Diagram Label",
+        "hidden": false,
+        "category": "Decals",
+        "fitment": "All years",
+        "description": "Reproduction fuse layout label for the inside of the fuse box cover. The originals fade until they're unreadable.",
+        "notes": [
+          "Printed on white vinyl with a clear laminate",
+          "Pre-cut to the original shape"
+        ],
+        "photos": [],
+        "file": {
+          "price": null,
+          "formats": ""
+        },
+        "printed": {
+          "price": null,
+          "material": ""
+        },
+        "sticker": {
+          "price": 7,
+          "details": "Laminated vinyl, pre-cut"
+        }
+      },
+      {
+        "name": "WireFab MFG Logo Sticker",
+        "hidden": false,
+        "category": "Decals",
+        "fitment": "Fits anything",
+        "description": "The shop logo as a weatherproof vinyl sticker, for the rear glass, toolbox or printer.",
+        "notes": [
+          "About 5 in wide",
+          "Outdoor-rated vinyl"
+        ],
+        "photos": [],
+        "file": {
+          "price": null,
+          "formats": ""
+        },
+        "printed": {
+          "price": null,
+          "material": ""
+        },
+        "sticker": {
+          "price": 4,
+          "details": "Weatherproof vinyl, about 5 in wide"
+        }
+      }
+    ]
+  },
+  "publish": {
+    "repo": "https://github.com/WireChuck/wireframegarage.github.io",
+    "branch": "main"
+  }
+}
