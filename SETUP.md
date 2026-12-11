@@ -2,7 +2,7 @@
 
 This takes about 20 minutes, and everything here is free. When you're done you'll have:
 
-- **the live site** at `https://wirechuck.github.io/wireframegarage.github.io/`
+- **the live site** at `https://wirefabmfg.net` (your own domain, added later; the GitHub address forwards to it)
 - **an online editor** at **app.pagescms.org**, where you add and change products from any computer or phone
 
 Only you can make changes. The editor works by signing in with your GitHub account, and only accounts you give access to the site's files can edit them.
