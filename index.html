@@ -23,13 +23,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <!-- Hide the editable parts of the page until data/page.json has been applied (max 3 s) -->
+  <script>document.documentElement.classList.add("page-loading");setTimeout(function(){document.documentElement.classList.remove("page-loading")},3000);</script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">
-        <img class="brand-logo" src="images/logo-wirefab.webp?v=2" width="800" height="207" alt="WireFab MFG">
+        <img id="site-logo" class="brand-logo" data-page src="images/logo-wirefab.webp?v=2" width="800" height="207" alt="WireFab MFG">
       </a>
       <div class="header-actions">
         <nav id="site-nav" class="site-nav">
@@ -50,22 +52,22 @@
 
   <main id="top">
     <div class="hero-banner">
-      <img src="images/hero-banner.webp?v=2" width="2000" height="1125" fetchpriority="high"
+      <img id="banner-img" data-page src="images/hero-banner.webp?v=2" width="2000" height="1125" fetchpriority="high"
         alt="Mitsubishi Starquest, half wireframe 3D model and half real car, on a neon grid at sunset">
     </div>
 
     <section class="hero">
       <div class="container hero-inner">
-        <div>
-          <p class="eyebrow">Mitsubishi Starion / Chrysler Conquest · 1982–1990</p>
-          <h1>Hard-to-find Starquest parts, printed or ready to print.</h1>
-          <p class="lede">Download the model files and print them yourself, or order finished parts printed in high-grade materials built to last. Replacement stickers too.</p>
+        <div data-page>
+          <p id="hero-eyebrow" class="eyebrow">Mitsubishi Starion / Chrysler Conquest · 1982–1990</p>
+          <h1 id="hero-heading">Hard-to-find Starquest parts, printed or ready to print.</h1>
+          <p id="hero-intro" class="lede">Download the model files and print them yourself, or order finished parts printed in high-grade materials built to last. Replacement stickers too.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#shop">Browse parts</a>
-            <a class="btn btn-ghost" href="#custom">Request a part</a>
+            <a id="hero-shop-btn" class="btn btn-primary" href="#shop">Browse parts</a>
+            <a id="hero-request-btn" class="btn btn-ghost" href="#custom">Request a part</a>
           </div>
         </div>
-        <ul class="hero-points">
+        <ul id="hero-points" class="hero-points" data-page>
           <li><strong>Model files</strong><span>STL and STEP, emailed after purchase</span></li>
           <li><strong>Printed parts</strong><span>High-grade materials built to last</span></li>
           <li><strong>Made to order</strong><span data-ship-time>Ships in 3–5 business days</span></li>
@@ -76,16 +78,18 @@
 
     <section id="trust">
       <div class="container">
-        <div class="card trust">
-          <span class="tag">A note on the files</span>
+        <div class="card trust" data-page>
+          <span id="trust-label" class="tag">A note on the files</span>
           <h2 class="trust-title">
             <svg class="warn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#111214" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#111214"/></svg>
-            Built on trust
+            <span id="trust-title-text">Built on trust</span>
             <svg class="warn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20.5h20z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#111214" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#111214"/></svg>
           </h2>
+          <div id="trust-text">
           <p>The model files here are sold on trust. I spend a painful amount of time designing them, and I share them with the community to make it easier for other owners to keep their Starquests on the road. These cars need the love.</p>
           <p>If you buy a file, out of respect please <strong>keep the files, and anything you print from them, to yourself</strong>. Don't share, upload or resell them.</p>
-          <p class="trust-sign">Thanks for keeping it fair. — <span data-shop-name>WireFab MFG</span></p>
+          </div>
+          <p class="trust-sign"><span id="trust-signoff">Thanks for keeping it fair.</span> — <span data-shop-name>WireFab MFG</span></p>
         </div>
       </div>
     </section>
@@ -93,7 +97,7 @@
     <section id="shop" class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Parts, files &amp; stickers</h2>
+          <h2 id="shop-heading" data-page>Parts, files &amp; stickers</h2>
           <p id="result-count" class="muted"></p>
         </div>
 
@@ -118,9 +122,9 @@
     </section>
 
     <section id="how" class="section section-alt">
-      <div class="container">
-        <h2>How it works</h2>
-        <div class="steps">
+      <div class="container" data-page>
+        <h2 id="how-heading">How it works</h2>
+        <div id="how-steps" class="steps">
           <article class="step">
             <span class="tag">Model files</span>
             <h3>Print it yourself</h3>
@@ -142,10 +146,10 @@
 
     <section id="custom" class="section">
       <div class="container custom-inner">
-        <div>
-          <h2>Need something that isn't listed?</h2>
-          <p class="muted">Broken clip, cracked bezel, a trim piece nobody makes anymore — send photos or measurements and we'll quote a custom part or model file.</p>
-          <ul class="checklist">
+        <div data-page>
+          <h2 id="custom-heading">Need something that isn't listed?</h2>
+          <p id="custom-intro" class="muted">Broken clip, cracked bezel, a trim piece nobody makes anymore — send photos or measurements and we'll quote a custom part or model file.</p>
+          <ul id="custom-checklist" class="checklist">
             <li>Photos of the part and where it mounts</li>
             <li>Rough measurements, if you have them</li>
             <li>Year and model of your car</li>
@@ -193,7 +197,7 @@
     <div class="container footer-inner">
       <p>© <span id="year"></span> <span data-shop-name>WireFab MFG</span> · <a id="footer-email" href="#"></a></p>
       <nav id="footer-links" class="footer-links" aria-label="Help and policies"></nav>
-      <p class="muted footer-note">Independent shop. Not affiliated with or endorsed by Mitsubishi Motors.</p>
+      <p id="footer-note" class="muted footer-note" data-page>Independent shop. Not affiliated with or endorsed by Mitsubishi Motors.</p>
     </div>
   </footer>
 

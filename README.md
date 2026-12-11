@@ -4,13 +4,18 @@ A plain static website: HTML, CSS and a little JavaScript, with no build step an
 
 **To put it online and set up the editor, follow [`SETUP.md`](SETUP.md).**
 
-## Changing products, the FAQ and settings
+## Changing the site
 
 After setup you don't edit files by hand. Go to **app.pagescms.org**, open `wireframegarage.github.io`, and use:
 
 - **Products:** add, edit or hide products, upload photos, and set prices for the model file, printed part and sticker versions. Leave a price empty if you don't sell it that way.
+- **Home page:** the banner picture (and how much of it to trim), the logo, the accent color, and all the wording: the heading and intro, the box beside it, the trust note, "How it works", the custom parts section and the footer small print.
 - **FAQ & policies:** the questions and the Shipping / Returns / File license / Privacy text near the bottom of the page. Each policy also gets a link in the footer.
-- **Shop settings:** shop name, email, shipping time and cost, currency, PayPal Client ID and the contact form address. The logo at the top of the page is a picture (`images/logo-wirefab.webp`), so changing the shop name doesn't change it.
+- **Shop settings:** shop name, email, shipping time and cost, currency, PayPal Client ID and the contact form address. The shop name shows in the footer, the trust note sign-off and at checkout. The logo at the top is a picture, which you change under **Home page → Logo**.
+
+In longer text boxes, a blank line starts a new paragraph and `**double stars**` make words bold.
+
+**Not in the editor:** the browser tab title, the description search engines show, and the link preview card. Those have to be built into the page itself, so ask for help changing them.
 
 Click **Save** and the live site updates about a minute later.
 

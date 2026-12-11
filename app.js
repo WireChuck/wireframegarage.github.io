@@ -29,15 +29,17 @@
   const loadJson = (url) =>
     fetch(url, { cache: "no-cache" }).then((res) => (res.ok ? res.json() : Promise.reject(new Error(url))));
 
-  let shopData, productData, helpData;
+  let shopData, productData, helpData, pageData;
   try {
-    [shopData, productData, helpData] = await Promise.all([
+    [shopData, productData, helpData, pageData] = await Promise.all([
       loadJson("data/shop.json"),
       loadJson("data/products.json"),
       loadJson("data/help.json").catch(() => ({})),
+      loadJson("data/page.json").catch(() => null),
     ]);
   } catch (err) {
     console.error(err);
+    document.documentElement.classList.remove("page-loading");
     grid.innerHTML = "";
     empty.hidden = false;
     empty.textContent = "The product list couldn't load. Please refresh the page.";
@@ -121,6 +123,7 @@
     '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>';
 
   const state = { type: "all", category: "all", query: "" };
+  let bannerTrim = { top: 11.1, bottom: 14.2 }; // % of the banner picture hidden; set from data/page.json
 
   const dialog = $("#product-dialog");
   const dialogBody = $("#dialog-body");
@@ -392,6 +395,8 @@
   };
   const linkEmails = (html) =>
     html.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, (m) => `<a href="mailto:${m}">${m}</a>`);
+  // One line of text: safe HTML, **bold** and clickable emails
+  const inline = (line) => linkEmails(esc(line)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 
   function richText(src) {
     const text = String(src ?? "").replace(/\{(email|shipping|shipTime)\}/g, (_, k) => tokens[k] ?? "");
@@ -400,11 +405,11 @@
       let para = [];
       let items = [];
       const flushPara = () => {
-        if (para.length) out.push(`<p>${para.map((l) => linkEmails(esc(l))).join("<br>")}</p>`);
+        if (para.length) out.push(`<p>${para.map(inline).join("<br>")}</p>`);
         para = [];
       };
       const flushList = () => {
-        if (items.length) out.push(`<ul>${items.map((l) => `<li>${linkEmails(esc(l))}</li>`).join("")}</ul>`);
+        if (items.length) out.push(`<ul>${items.map((l) => `<li>${inline(l)}</li>`).join("")}</ul>`);
         items = [];
       };
       for (const raw of block.split("\n")) {
@@ -453,6 +458,104 @@
       ...policies.map((p) => `<a href="#${esc(p.id)}">${esc(p.title)}</a>`),
     ].join("");
   })();
+
+  // ── Home page text & pictures ─────────────────────────────
+  // From data/page.json (the editor's "Home page" section). Anything left
+  // empty keeps what's already written in index.html.
+  (function renderPage(page) {
+    if (!page || typeof page !== "object") return;
+    const fill = (s) => String(s ?? "").replace(/\{(email|shipping|shipTime)\}/g, (_, k) => tokens[k] ?? "");
+    const setText = (sel, value) => {
+      const el = $(sel);
+      if (el && value) el.textContent = fill(value);
+    };
+    const setImage = (sel, src, alt) => {
+      const el = $(sel);
+      if (!el) return;
+      if (src && el.getAttribute("src").split("?")[0] !== photoPath(src)) {
+        el.removeAttribute("width");
+        el.removeAttribute("height");
+        el.src = photoPath(src);
+      }
+      if (alt) el.alt = alt;
+    };
+    const list = (value) => (Array.isArray(value) ? value : []);
+
+    // Banner picture and how much of it to trim off the top and bottom
+    const banner = page.banner || {};
+    setImage("#banner-img", banner.image, banner.alt);
+    const pct = (v, fallback) => (Number.isFinite(Number(v)) && v !== "" && v !== null ? Math.min(45, Math.max(0, Number(v))) : fallback);
+    bannerTrim = { top: pct(banner.trimTop, 11.1), bottom: pct(banner.trimBottom, 14.2) };
+
+    setImage("#site-logo", page.logo?.image, page.logo?.alt);
+    if (/^#[0-9a-f]{6}$/i.test(page.accentColor || "")) document.documentElement.style.setProperty("--accent", page.accentColor);
+
+    const hero = page.hero || {};
+    setText("#hero-eyebrow", hero.eyebrow);
+    setText("#hero-heading", hero.heading);
+    setText("#hero-intro", hero.intro);
+    setText("#hero-shop-btn", hero.shopButton);
+    setText("#hero-request-btn", hero.requestButton);
+    const points = list(hero.points).filter((p) => p && p.title);
+    if (points.length) {
+      $("#hero-points").innerHTML = points
+        .map((p) => {
+          const text = fill(p.text);
+          return `<li><strong>${esc(p.title)}</strong><span>${esc(text.charAt(0).toUpperCase() + text.slice(1))}</span></li>`;
+        })
+        .join("");
+    }
+
+    const trust = page.trust || {};
+    setText("#trust-label", trust.label);
+    setText("#trust-title-text", trust.title);
+    setText("#trust-signoff", trust.signoff);
+    if (trust.text) $("#trust-text").innerHTML = richText(trust.text);
+
+    setText("#shop-heading", page.shop?.heading);
+
+    const how = page.how || {};
+    setText("#how-heading", how.heading);
+    const steps = list(how.steps).filter((s) => s && s.title);
+    if (steps.length) {
+      $("#how-steps").innerHTML = steps
+        .map(
+          (s) => `
+          <article class="step">
+            ${s.label ? `<span class="tag">${esc(s.label)}</span>` : ""}
+            <h3>${esc(s.title)}</h3>
+            <p>${inline(fill(s.text))}</p>
+          </article>`
+        )
+        .join("");
+    }
+
+    const custom = page.custom || {};
+    setText("#custom-heading", custom.heading);
+    setText("#custom-intro", custom.intro);
+    const checklist = list(custom.checklist).filter(Boolean);
+    if (checklist.length) $("#custom-checklist").innerHTML = checklist.map((c) => `<li>${esc(c)}</li>`).join("");
+
+    setText("#footer-note", page.footer?.note);
+  })(pageData);
+  document.documentElement.classList.remove("page-loading");
+
+  // Size the banner to the picture: keep the slice between the trims, and fade
+  // the sides when the screen is wider than the picture.
+  const bannerBox = $(".hero-banner");
+  const bannerImg = $("#banner-img");
+  function fitBanner() {
+    if (!bannerImg.naturalWidth) return;
+    const keep = 1 - (bannerTrim.top + bannerTrim.bottom) / 100;
+    const css = document.documentElement.style;
+    css.setProperty("--banner-ratio", (bannerImg.naturalWidth / (bannerImg.naturalHeight * keep)).toFixed(4));
+    css.setProperty("--banner-scale", (1 / keep).toFixed(4));
+    css.setProperty("--banner-shift", `${bannerTrim.bottom}%`);
+    bannerBox.classList.toggle("is-narrow", bannerImg.getBoundingClientRect().width < bannerBox.clientWidth - 1);
+  }
+  if (bannerImg.complete) fitBanner();
+  bannerImg.addEventListener("load", fitBanner);
+  new ResizeObserver(fitBanner).observe(bannerBox);
 
   // Links to a policy (e.g. #returns-refunds) open it as well as scrolling to it
   const openFromHash = () => {

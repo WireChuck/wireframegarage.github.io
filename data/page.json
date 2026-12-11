@@ -1,0 +1,67 @@
+{
+  "banner": {
+    "image": "images/hero-banner.webp",
+    "alt": "Mitsubishi Starquest, half wireframe 3D model and half real car, on a neon grid at sunset",
+    "trimTop": 11.1,
+    "trimBottom": 14.2
+  },
+  "logo": {
+    "image": "images/logo-wirefab.webp",
+    "alt": "WireFab MFG"
+  },
+  "accentColor": "#e5374f",
+  "hero": {
+    "eyebrow": "Mitsubishi Starion / Chrysler Conquest · 1982–1990",
+    "heading": "Hard-to-find Starquest parts, printed or ready to print.",
+    "intro": "Download the model files and print them yourself, or order finished parts printed in high-grade materials built to last. Replacement stickers too.",
+    "shopButton": "Browse parts",
+    "requestButton": "Request a part",
+    "points": [
+      { "title": "Model files", "text": "STL and STEP, emailed after purchase" },
+      { "title": "Printed parts", "text": "High-grade materials built to last" },
+      { "title": "Made to order", "text": "{shipTime}" },
+      { "title": "Easy checkout", "text": "Pay by card or PayPal" }
+    ]
+  },
+  "trust": {
+    "label": "A note on the files",
+    "title": "Built on trust",
+    "text": "The model files here are sold on trust. I spend a painful amount of time designing them, and I share them with the community to make it easier for other owners to keep their Starquests on the road. These cars need the love.\n\nIf you buy a file, out of respect please **keep the files, and anything you print from them, to yourself**. Don't share, upload or resell them.",
+    "signoff": "Thanks for keeping it fair."
+  },
+  "shop": {
+    "heading": "Parts, files & stickers"
+  },
+  "how": {
+    "heading": "How it works",
+    "steps": [
+      {
+        "label": "Model files",
+        "title": "Print it yourself",
+        "text": "Buy the file and we'll email it to you to print on your own machine. Every file comes with recommended material, orientation and settings."
+      },
+      {
+        "label": "Printed parts",
+        "title": "We print and ship it",
+        "text": "Parts are printed to order in high-grade materials built to last, whether they go inside the car, out in the sun or near engine heat. Most orders ship within a week."
+      },
+      {
+        "label": "Fitment",
+        "title": "Check before you buy",
+        "text": "Each listing shows the years and models it was designed for. Not sure it fits your car? Send a photo and we'll check."
+      }
+    ]
+  },
+  "custom": {
+    "heading": "Need something that isn't listed?",
+    "intro": "Broken clip, cracked bezel, a trim piece nobody makes anymore — send photos or measurements and we'll quote a custom part or model file.",
+    "checklist": [
+      "Photos of the part and where it mounts",
+      "Rough measurements, if you have them",
+      "Year and model of your car"
+    ]
+  },
+  "footer": {
+    "note": "Independent shop. Not affiliated with or endorsed by Mitsubishi Motors."
+  }
+}

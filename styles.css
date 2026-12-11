@@ -7,7 +7,7 @@
   --muted: #a0a3aa;
   --border: #2d2f34;
   --accent: #e5374f;          /* change this to re-color the whole site */
-  --accent-hover: #f0566b;
+  --accent-hover: color-mix(in srgb, var(--accent) 80%, #fff);
   --accent-text: #ffffff;
   --grid-line: rgba(255, 255, 255, 0.06);
   --shadow: none;
@@ -19,6 +19,8 @@
 /* ── Base ───────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* Editable parts stay hidden for a moment until data/page.json is applied */
+.page-loading [data-page] { visibility: hidden; }
 
 :root { --header-h: 76px; }
 @media (max-width: 760px) { :root { --header-h: 64px; } }
@@ -102,7 +104,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible {
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 
 .brand { flex: none; }
-.brand-logo { height: calc(var(--header-h) - 18px); width: auto; }
+.brand-logo { height: calc(var(--header-h) - 18px); width: auto; max-width: calc(100vw - 170px); object-fit: contain; object-position: left center; }
 @media (max-width: 350px) { .brand-logo { height: 40px; } }
 
 .header-actions { display: flex; align-items: center; gap: 24px; }
@@ -181,11 +183,17 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible {
 /* Shows an 840px tall slice of the 2000×1125 image: from just above the sun
    (y 125) to just below the tires (y 965). The tire area fades out so it melts
    into the page.
-   Banner height: that slice at full width (2000×840 → 42vw), but never
-   more than 62% of the screen height or 900px. When one of those caps kicks
-   in (wide screens), the image shrinks to fit and its sides fade out instead
-   of the sky being cropped off. */
-:root { --banner-h: min(42vw, 62vh, 900px); }
+   Banner height: that slice at full width, but never more than 62% of the
+   screen height or 900px. When one of those caps kicks in (wide screens), the
+   image shrinks to fit and its sides fade out instead of being cropped.
+   The three numbers below are for the current picture; app.js recalculates
+   them from the picture and the trims set in the editor (Home page → Banner). */
+:root {
+  --banner-ratio: 2.381;   /* picture width ÷ height of the visible slice */
+  --banner-scale: 1.339;   /* full picture height ÷ visible slice height */
+  --banner-shift: 14.2%;   /* how much of the picture hangs below the banner */
+  --banner-h: min(calc(100vw / var(--banner-ratio)), 62vh, 900px);
+}
 .hero-banner {
   position: relative;
   height: var(--banner-h);
@@ -197,17 +205,15 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible {
   position: absolute;
   left: 50%;
   bottom: 0;
-  height: calc(var(--banner-h) * 1125 / 840); /* full image; the extra hangs outside the banner */
+  height: calc(var(--banner-h) * var(--banner-scale)); /* full image; the extra hangs outside the banner */
   width: auto;
   max-width: none;
-  transform: translate(-50%, 14.22%);           /* centre it, hide the 160px of grid below the tires */
+  transform: translate(-50%, var(--banner-shift));    /* centre it, hide what's trimmed off the bottom */
 }
-/* Screens wider than the image (the height cap kicked in): fade the sides. */
-@media (min-aspect-ratio: 37/25), (min-width: 2144px) {
-  .hero-banner img {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  }
+/* Screens wider than the picture (app.js adds .is-narrow): fade the sides. */
+.hero-banner.is-narrow img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
 /* ── Hero ───────────────────────────────────────────────────── */

@@ -4,10 +4,18 @@
 # (see "category" below).
 
 media:
-  input: images/products
-  output: /images/products
-  rename: safe
-  categories: [image]
+  - name: products
+    label: Product photos
+    input: images/products
+    output: /images/products
+    rename: safe
+    categories: [image]
+  - name: site
+    label: Site pictures (banner, logo)
+    input: images
+    output: /images
+    rename: safe
+    categories: [image]
 
 content:
   # ── Products ──────────────────────────────────────────────
@@ -56,6 +64,7 @@ content:
             type: image
             description: "The first photo shows on the shop card. Landscape (4:3) photos look best."
             options:
+              media: products
               multiple:
                 max: 8
           - name: file
@@ -101,6 +110,167 @@ content:
                 type: string
                 description: "e.g. Weatherproof vinyl, about 5 in wide"
 
+  # ── Home page ─────────────────────────────────────────────
+  - name: page
+    label: Home page
+    type: file
+    path: data/page.json
+    format: json
+    fields:
+      - name: banner
+        label: Banner picture
+        type: object
+        fields:
+          - name: image
+            label: Picture
+            type: image
+            description: "A wide picture, about 2000 × 1125, saved as .webp or .jpg under 500 KB."
+            options:
+              media: site
+          - name: alt
+            label: Description (read out to blind visitors)
+            type: string
+          - name: trimTop
+            label: Trim from the top (%)
+            type: number
+            description: "Hides this much of the picture's top. Raise it to cut empty sky."
+            options:
+              min: 0
+              max: 45
+          - name: trimBottom
+            label: Trim from the bottom (%)
+            type: number
+            description: "Hides this much of the picture's bottom. Adjust until the fade lands just below the tires."
+            options:
+              min: 0
+              max: 45
+      - name: logo
+        label: Logo (top left)
+        type: object
+        fields:
+          - name: image
+            label: Picture
+            type: image
+            description: "A wide logo with a transparent background (.webp or .png), about 800 pixels wide."
+            options:
+              media: site
+          - name: alt
+            label: Description (read out to blind visitors)
+            type: string
+      - name: accentColor
+        label: Accent color
+        type: string
+        description: "The color of buttons and highlights, as a 6-digit code like #e5374f. Search \"color picker\" on Google to find codes."
+        pattern:
+          regex: "^#[0-9a-fA-F]{6}$"
+          message: "Use a 6-digit color code like #e5374f"
+      - name: hero
+        label: Top of the page
+        type: object
+        fields:
+          - name: eyebrow
+            label: Small line above the heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro text
+            type: text
+          - name: shopButton
+            label: Left button
+            type: string
+          - name: requestButton
+            label: Right button
+            type: string
+          - name: points
+            label: Box on the right
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: string
+                description: "{shipTime} fills in the shipping time from Shop settings."
+      - name: trust
+        label: Trust note
+        type: object
+        fields:
+          - name: label
+            label: Small label
+            type: string
+          - name: title
+            label: Title
+            type: string
+          - name: text
+            label: Text
+            type: text
+            description: "Blank line = new paragraph. Wrap words in **double stars** to make them bold."
+          - name: signoff
+            label: Sign-off
+            type: string
+            description: "The shop name is added after it automatically."
+      - name: shop
+        label: Shop section
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+      - name: how
+        label: How it works
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: steps
+            label: Steps
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: label
+                label: Small label
+                type: string
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+      - name: custom
+        label: Custom parts section
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Intro text
+            type: text
+          - name: checklist
+            label: Checklist
+            type: string
+            list: true
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: note
+            label: Small print
+            type: string
+
   # ── FAQ & policies ────────────────────────────────────────
   - name: help
     label: FAQ & policies
@@ -123,7 +293,7 @@ content:
           - name: answer
             label: Answer
             type: text
-            description: "Blank line = new paragraph. Start a line with - for a bullet point. {email}, {shipping} and {shipTime} fill in from Shop settings."
+            description: "Blank line = new paragraph. Start a line with - for a bullet point. **Double stars** make words bold. {email}, {shipping} and {shipTime} fill in from Shop settings."
       - name: policies
         label: Policies
         type: object
