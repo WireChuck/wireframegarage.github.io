@@ -26,8 +26,27 @@
 
   // ── Load the data files ───────────────────────────────────
   // "no-cache" asks the host whether a file changed, so edits show up right away.
-  const loadJson = (url) =>
+  let loadJson = (url) =>
     fetch(url, { cache: "no-cache" }).then((res) => (res.ok ? res.json() : Promise.reject(new Error(url))));
+
+  // Edit mode only exists in the WireFab editor on your PC (localhost/?edit),
+  // which serves the editor from outside this folder. On the live site this is
+  // always off and there is no editing code to load.
+  const EDIT = new URLSearchParams(location.search).has("edit") && /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  let editor = null;
+  if (EDIT) {
+    try {
+      editor = await import("/__editor/editor.js?v=1");
+      loadJson = await editor.start();
+    } catch (err) {
+      console.error(err);
+      document.documentElement.classList.remove("page-loading");
+      grid.innerHTML = "";
+      empty.hidden = false;
+      empty.textContent = `The editor couldn't start: ${err.message}`;
+      return;
+    }
+  }
 
   let shopData, productData, helpData, pageData;
   try {
@@ -45,8 +64,15 @@
     empty.textContent = "The product list couldn't load. Please refresh the page.";
     return;
   }
+  // Always work with the same shapes, so the editor can change them in place
+  shopData = shopData && typeof shopData === "object" ? shopData : {};
+  if (Array.isArray(productData)) productData = { products: productData };
+  if (!productData || typeof productData !== "object") productData = { products: [] };
+  if (!Array.isArray(productData.products)) productData.products = [];
+  helpData = helpData && typeof helpData === "object" ? helpData : {};
+  pageData = pageData && typeof pageData === "object" ? pageData : EDIT ? {} : null;
 
-  const SHOP = {
+  const SHOP_DEFAULTS = {
     name: "WireFab MFG",
     email: "",
     shipTime: "ships in 3–5 business days",
@@ -54,8 +80,24 @@
     currency: "USD",
     paypalClientId: "",
     formEndpoint: "",
-    ...Object.fromEntries(Object.entries(shopData || {}).filter(([, v]) => v !== null && v !== "")),
   };
+  const SHOP = {};
+  let CURRENCY, wholeFmt, centsFmt;
+  function buildShop() {
+    for (const key of Object.keys(SHOP)) delete SHOP[key];
+    Object.assign(SHOP, SHOP_DEFAULTS, Object.fromEntries(Object.entries(shopData).filter(([, v]) => v !== null && v !== "")));
+    if (EDIT) SHOP.paypalClientId = ""; // no real payments while editing
+    CURRENCY = SHOP.currency || "USD";
+    try {
+      wholeFmt = new Intl.NumberFormat("en-US", { style: "currency", currency: CURRENCY, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      centsFmt = new Intl.NumberFormat("en-US", { style: "currency", currency: CURRENCY });
+    } catch {
+      CURRENCY = "USD"; // not a real currency code: fall back rather than break the page
+      wholeFmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 0 });
+      centsFmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    }
+  }
+  buildShop();
 
   // ── Products ──────────────────────────────────────────────
   // Ways a product can be sold. A way only counts if it has a price above 0.
@@ -67,20 +109,26 @@
   const offer = (o) => (o && Number(o.price) > 0 ? { ...o, price: Number(o.price) } : null);
   const photoPath = (src) => String(src).trim().replace(/^\/+/, ""); // keep paths relative to the site
 
-  const PRODUCTS = (() => {
-    const list = Array.isArray(productData) ? productData : productData?.products;
+  // In edit mode hidden and not-yet-priced products are shown too, so they can
+  // be found and finished. `index` is the product's place in products.json.
+  let PRODUCTS = [];
+  function buildProducts() {
     const seen = new Set();
-    return (Array.isArray(list) ? list : [])
-      .filter((p) => p && p.name && !p.hidden)
-      .map((p) => {
+    PRODUCTS = productData.products
+      .map((p, index) => ({ p, index }))
+      .filter(({ p }) => p && typeof p === "object" && (EDIT || (p.name && !p.hidden)))
+      .map(({ p, index }) => {
+        const name = p.name || "Untitled product";
         // The link name comes from the product name, e.g. ?part=door-lock-knobs-pair
-        const base = slugify(p.name);
+        const base = slugify(name);
         let id = base;
         for (let n = 2; seen.has(id); n++) id = `${base}-${n}`;
         seen.add(id);
         return {
           ...p,
+          name,
           id,
+          index,
           category: p.category || "Other",
           fitment: p.fitment || "",
           description: p.description || "",
@@ -91,8 +139,9 @@
           sticker: offer(p.sticker),
         };
       })
-      .filter((p) => KINDS.some((k) => p[k])); // nothing to buy → not shown
-  })();
+      .filter((p) => EDIT || KINDS.some((k) => p[k])); // nothing to buy → not shown
+  }
+  buildProducts();
 
   const findProduct = (id) => PRODUCTS.find((p) => p.id === id);
   const kindDetail = (p, kind) =>
@@ -103,14 +152,6 @@
         : p.sticker.details || "Vinyl sticker";
 
   // ── Money (worked out in cents so totals never drift) ─────
-  const CURRENCY = SHOP.currency || "USD";
-  const wholeFmt = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: CURRENCY,
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  });
-  const centsFmt = new Intl.NumberFormat("en-US", { style: "currency", currency: CURRENCY });
   const toCents = (n) => Math.round(Number(n) * 100);
   const money = (c) => (c % 100 === 0 ? wholeFmt : centsFmt).format(c / 100);
   const decimal = (c) => (c / 100).toFixed(2);
@@ -140,12 +181,15 @@
   const checkoutNote = $("#checkout-note");
 
   // ── Shop details ──────────────────────────────────────────
-  $$("[data-shop-name]").forEach((el) => (el.textContent = SHOP.name));
-  const shipTime = SHOP.shipTime.charAt(0).toUpperCase() + SHOP.shipTime.slice(1);
-  $$("[data-ship-time]").forEach((el) => (el.textContent = shipTime));
   const footerEmail = $("#footer-email");
-  footerEmail.textContent = SHOP.email;
-  footerEmail.href = "mailto:" + SHOP.email;
+  function applyShopDetails() {
+    $$("[data-shop-name]").forEach((el) => (el.textContent = SHOP.name));
+    const shipTime = SHOP.shipTime.charAt(0).toUpperCase() + SHOP.shipTime.slice(1);
+    $$("[data-ship-time]").forEach((el) => (el.textContent = shipTime));
+    footerEmail.textContent = SHOP.email;
+    footerEmail.href = "mailto:" + SHOP.email;
+  }
+  applyShopDetails();
   $("#year").textContent = new Date().getFullYear();
   const pageTitle = document.title;
 
@@ -163,12 +207,24 @@
 
   // ── Filters ───────────────────────────────────────────────
   const categorySelect = $("#category");
-  [...new Set(PRODUCTS.map((p) => p.category))].forEach((c) => categorySelect.add(new Option(c, c)));
-
+  function fillCategories() {
+    while (categorySelect.options.length > 1) categorySelect.remove(1);
+    [...new Set(PRODUCTS.map((p) => p.category))].forEach((c) => categorySelect.add(new Option(c, c)));
+    if ([...categorySelect.options].some((o) => o.value === state.category)) categorySelect.value = state.category;
+    else state.category = categorySelect.value = "all";
+  }
   // Hide a type button (e.g. Stickers) when nothing is sold that way
+  function updateTypeButtons() {
+    $$(".segmented button").forEach((btn) => {
+      const type = btn.dataset.type;
+      btn.hidden = type !== "all" && !PRODUCTS.some((p) => p[type]);
+    });
+  }
+  fillCategories();
+  updateTypeButtons();
+
   $$(".segmented button").forEach((btn) => {
     const type = btn.dataset.type;
-    if (type !== "all" && !PRODUCTS.some((p) => p[type])) btn.hidden = true;
     btn.addEventListener("click", () => {
       state.type = type;
       $$(".segmented button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
@@ -217,9 +273,11 @@
     grid.innerHTML = list
       .map(
         (p) => `
-        <article class="card product">
+        <article class="card product${EDIT && p.hidden ? " is-hidden" : ""}" data-index="${p.index}">
           ${media(p, "product-media")}
           <div class="product-body">
+            ${EDIT && p.hidden ? `<span class="ed-badge">Hidden</span>` : ""}
+            ${EDIT && !KINDS.some((k) => p[k]) ? `<span class="ed-badge">No price yet</span>` : ""}
             <p class="tag product-cat">${esc(p.category)}</p>
             <h3><a class="product-link" href="?part=${encodeURIComponent(p.id)}" data-id="${esc(p.id)}">${esc(p.name)}</a></h3>
             <p class="product-fit">${esc(p.fitment)}</p>
@@ -227,7 +285,7 @@
           </div>
         </article>`
       )
-      .join("");
+      .join("") + (EDIT ? `<button class="card product ed-add-product" type="button" data-add-product>+ Add product</button>` : "");
 
     empty.hidden = list.length > 0;
     const noun = PRODUCTS.length === 1 ? "item" : "items";
@@ -236,6 +294,14 @@
   }
 
   grid.addEventListener("click", (e) => {
+    if (EDIT) {
+      // Editing: a product opens in the editor's side panel instead
+      e.preventDefault();
+      const card = e.target.closest("[data-index]");
+      if (card) editor.editProduct(Number(card.dataset.index));
+      else if (e.target.closest("[data-add-product]")) editor.addProduct();
+      return;
+    }
     const link = e.target.closest(".product-link");
     // Let ctrl/cmd-click and middle-click open the product in a new tab as normal
     if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -388,11 +454,15 @@
   // Text from data/help.json. A blank line starts a new paragraph, lines that
   // start with "- " become a bullet list, and {email}, {shipping} and
   // {shipTime} are filled in from the shop settings.
-  const tokens = {
-    email: SHOP.email,
-    shipping: Number(SHOP.shippingCost) > 0 ? money(toCents(SHOP.shippingCost)) : "free",
-    shipTime: SHOP.shipTime,
-  };
+  const tokens = {};
+  function updateTokens() {
+    Object.assign(tokens, {
+      email: SHOP.email,
+      shipping: Number(SHOP.shippingCost) > 0 ? money(toCents(SHOP.shippingCost)) : "free",
+      shipTime: SHOP.shipTime,
+    });
+  }
+  updateTokens();
   const linkEmails = (html) =>
     html.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, (m) => `<a href="mailto:${m}">${m}</a>`);
   // One line of text: safe HTML, **bold** and clickable emails
@@ -436,13 +506,14 @@
       <div class="qa-body">${richText(body)}</div>
     </details>`;
 
-  (function renderHelp() {
-    const faq = (helpData?.faq || []).filter((q) => q && q.question);
-    const policies = (helpData?.policies || [])
+  function renderHelp() {
+    const faq = (helpData.faq || []).filter((q) => q && q.question);
+    const policies = (helpData.policies || [])
       .filter((p) => p && p.title)
       .map((p) => {
         let id = slugify(p.title);
-        if (document.getElementById(id)) id = "policy-" + id;
+        const taken = document.getElementById(id); // a section of the page with the same name
+        if (taken && !taken.closest("#policy-list")) id = "policy-" + id;
         return { ...p, id };
       });
 
@@ -450,24 +521,30 @@
     $("#policy-list").innerHTML = policies.map((p) => accordion(p.id, p.title, p.body)).join("");
     $("#faq-group").hidden = !faq.length;
     $("#policy-group").hidden = !policies.length;
-    $("#help").hidden = !faq.length && !policies.length;
+    $("#help").hidden = !EDIT && !faq.length && !policies.length;
     $("#nav-help").hidden = $("#help").hidden;
 
     $("#footer-links").innerHTML = [
       faq.length ? `<a href="#help">FAQ</a>` : "",
       ...policies.map((p) => `<a href="#${esc(p.id)}">${esc(p.title)}</a>`),
     ].join("");
-  })();
+  }
+  renderHelp();
 
   // ── Home page text & pictures ─────────────────────────────
   // From data/page.json (the editor's "Home page" section). Anything left
   // empty keeps what's already written in index.html.
-  (function renderPage(page) {
+  // In edit mode lists keep their empty entries (so a new one can be typed
+  // into), and each editable bit is tagged with data-edit="its.place.in.page.json".
+  function renderPage() {
+    const page = pageData;
     if (!page || typeof page !== "object") return;
     const fill = (s) => String(s ?? "").replace(/\{(email|shipping|shipTime)\}/g, (_, k) => tokens[k] ?? "");
+    // While editing, leave alone whatever you're typing in right now
+    const typingIn = (node) => EDIT && node?.contains(document.activeElement) && document.activeElement !== document.body;
     const setText = (sel, value) => {
       const el = $(sel);
-      if (el && value) el.textContent = fill(value);
+      if (el && !typingIn(el) && (value || (EDIT && value !== undefined))) el.textContent = fill(value);
     };
     const setImage = (sel, src, alt) => {
       const el = $(sel);
@@ -479,7 +556,8 @@
       }
       if (alt) el.alt = alt;
     };
-    const list = (value) => (Array.isArray(value) ? value : []);
+    // Each entry keeps its position in page.json, even after empty ones are skipped
+    const list = (value) => (Array.isArray(value) ? value.map((item, i) => ({ item, i })) : []);
 
     // Banner picture and how much of it to trim off the top and bottom
     const banner = page.banner || {};
@@ -496,12 +574,12 @@
     setText("#hero-intro", hero.intro);
     setText("#hero-shop-btn", hero.shopButton);
     setText("#hero-request-btn", hero.requestButton);
-    const points = list(hero.points).filter((p) => p && p.title);
-    if (points.length) {
+    const points = list(hero.points).filter(({ item }) => item && (EDIT || item.title));
+    if ((points.length || EDIT) && !typingIn($("#hero-points"))) {
       $("#hero-points").innerHTML = points
-        .map((p) => {
+        .map(({ item: p, i }) => {
           const text = fill(p.text);
-          return `<li><strong>${esc(p.title)}</strong><span>${esc(text.charAt(0).toUpperCase() + text.slice(1))}</span></li>`;
+          return `<li><strong data-edit="hero.points.${i}.title">${esc(p.title)}</strong><span data-edit="hero.points.${i}.text">${esc(text.charAt(0).toUpperCase() + text.slice(1))}</span></li>`;
         })
         .join("");
     }
@@ -516,15 +594,15 @@
 
     const how = page.how || {};
     setText("#how-heading", how.heading);
-    const steps = list(how.steps).filter((s) => s && s.title);
-    if (steps.length) {
+    const steps = list(how.steps).filter(({ item }) => item && (EDIT || item.title));
+    if ((steps.length || EDIT) && !typingIn($("#how-steps"))) {
       $("#how-steps").innerHTML = steps
         .map(
-          (s) => `
+          ({ item: s, i }) => `
           <article class="step">
-            ${s.label ? `<span class="tag">${esc(s.label)}</span>` : ""}
-            <h3>${esc(s.title)}</h3>
-            <p>${inline(fill(s.text))}</p>
+            ${s.label || EDIT ? `<span class="tag" data-edit="how.steps.${i}.label">${esc(s.label)}</span>` : ""}
+            <h3 data-edit="how.steps.${i}.title">${esc(s.title)}</h3>
+            <p data-edit="how.steps.${i}.text">${inline(fill(s.text))}</p>
           </article>`
         )
         .join("");
@@ -533,11 +611,16 @@
     const custom = page.custom || {};
     setText("#custom-heading", custom.heading);
     setText("#custom-intro", custom.intro);
-    const checklist = list(custom.checklist).filter(Boolean);
-    if (checklist.length) $("#custom-checklist").innerHTML = checklist.map((c) => `<li>${esc(c)}</li>`).join("");
+    const checklist = list(custom.checklist).filter(({ item }) => EDIT || item);
+    if ((checklist.length || EDIT) && !typingIn($("#custom-checklist"))) {
+      $("#custom-checklist").innerHTML = checklist
+        .map(({ item, i }) => `<li data-edit="custom.checklist.${i}">${esc(item)}</li>`)
+        .join("");
+    }
 
     setText("#footer-note", page.footer?.note);
-  })(pageData);
+  }
+  renderPage();
   document.documentElement.classList.remove("page-loading");
 
   // Size the banner to the picture: keep the slice between the trims, and fade
@@ -749,6 +832,10 @@
   const setNote = (text) => (checkoutNote.textContent = text);
 
   function setupCheckout() {
+    if (EDIT) {
+      checkoutArea.innerHTML = `<p class="checkout-hint">Checkout is turned off while you're editing.</p>`;
+      return;
+    }
     if (checkoutReady) return;
     checkoutReady = true;
 
@@ -934,6 +1021,27 @@
   render();
   renderCart();
   openFromHash();
+
+  // Hand the editor the data and a way to redraw the page after each change
+  if (EDIT) {
+    editor.attach({
+      data: { shop: shopData, products: productData, help: helpData, page: pageData },
+      refresh() {
+        buildShop();
+        updateTokens();
+        buildProducts();
+        applyShopDetails();
+        fillCategories();
+        updateTypeButtons();
+        render();
+        renderHelp();
+        renderPage();
+        fitBanner();
+      },
+      categories: () => [...new Set(PRODUCTS.map((p) => p.category))],
+      slugify,
+    });
+  }
 
   // Opened from a shared link like ?part=door-lock-knobs-pair
   const sharedPart = new URLSearchParams(location.search).get("part");

@@ -4,9 +4,21 @@ A plain static website: HTML, CSS and a little JavaScript, with no build step an
 
 **To put it online and set up the editor, follow [`SETUP.md`](SETUP.md).**
 
-## Changing the site
+## Changing the site: the WireFab editor (on your PC)
 
-After setup you don't edit files by hand. Go to **app.pagescms.org**, open `wireframegarage.github.io`, and use:
+Double-click **`Start WireFab Editor`** in the `wirefab-editor` folder (next to this `starion-site` folder). Your browser opens the editor:
+
+- **The middle** is your real page. Click any text and type. Click a section, product, the logo or the banner to open its form on the left.
+- **The left** lists every section, plus **Theme** (accent color) and **Shop settings**. Products are under **Shop & products**: add, edit, hide, reorder, photos and prices.
+- **The top** has **Desktop / Phone** to preview both sizes, then **Save**, **Publish**, **Discard changes** and **Close**.
+
+**Save** only changes the copy of the site on your PC, so the live site stays exactly as it is. **Publish** sends your saved changes to wirefabmfg.net (about a minute to show up). **Discard changes** throws away everything not yet published. The editor only works on this PC: nothing on the internet can reach it, and the public site has no editing code at all.
+
+The `wirefab-editor` folder isn't part of the website and isn't on GitHub, so back it up with your other files.
+
+## Changing the site online (Pages CMS)
+
+You can also edit from any computer at **app.pagescms.org** (open `wireframegarage.github.io`). It's forms only, with no preview, and **its Save publishes straight to the live site**. The WireFab editor picks up anything changed there the next time you open it. It has:
 
 - **Products:** add, edit or hide products, upload photos, and set prices for the model file, printed part and sticker versions. Leave a price empty if you don't sell it that way.
 - **Home page:** the banner picture (and how much of it to trim), the logo, the accent color, and all the wording: the heading and intro, the box beside it, the trust note, "How it works", the custom parts section and the footer small print.
