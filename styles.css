@@ -20,8 +20,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-:root { --header-h: 88px; }
-@media (max-width: 760px) { :root { --header-h: 72px; } }
+:root { --header-h: 76px; }
+@media (max-width: 760px) { :root { --header-h: 64px; } }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 
 body {
@@ -102,8 +102,8 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible {
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 
 .brand { flex: none; }
-.brand-logo { height: calc(var(--header-h) - 16px); width: auto; }
-@media (max-width: 350px) { .brand-logo { height: 46px; } }
+.brand-logo { height: calc(var(--header-h) - 18px); width: auto; }
+@media (max-width: 350px) { .brand-logo { height: 40px; } }
 
 .header-actions { display: flex; align-items: center; gap: 24px; }
 
