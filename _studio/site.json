@@ -22,7 +22,7 @@
   "header": {
     "logo": "media/logo-wirefab.webp",
     "logoAlt": "WireFab MFG",
-    "logoHeight": 58,
+    "logoHeight": 80,
     "nav": [
       {
         "label": "Shop",
@@ -60,19 +60,19 @@
           "type": "hero",
           "image": "media/hero-banner.webp",
           "imageAlt": "Mitsubishi Starquest, half wireframe 3D model and half real car, on a neon grid at sunset",
-          "trimTop": 11.1,
+          "trimTop": 9,
           "trimBottom": 14.2,
-          "eyebrow": "Mitsubishi Starion / Chrysler Conquest · 1982–1990",
-          "heading": "Hard-to-find Starquest parts, printed or ready to print.",
-          "intro": "Download the model files and print them yourself, or order finished parts printed in high-grade materials built to last. Replacement stickers too.",
+          "eyebrow": "Mitsubishi Starion / Chrysler Conquest · 1983–1989",
+          "heading": "Hard-to-find Starquest parts, remanufactured to keep these gems on the road.",
+          "intro": "Download the model files and print them yourself, or order finished parts printed in high-grade materials built to last. Replacement decals and overlays as well.",
           "button1Label": "Browse parts",
           "button1Link": "#shop",
           "button2Label": "Request a part",
           "button2Link": "#custom",
           "points": [
             {
-              "title": "Model files",
-              "text": "STL and STEP, emailed after purchase"
+              "title": "Model files (COMING SOON)",
+              "text": "STL Files, emailed after purchase"
             },
             {
               "title": "Printed parts",
@@ -80,13 +80,14 @@
             },
             {
               "title": "Made to order",
-              "text": "{shipTime}"
+              "text": "{shipTime}. But could take longer due to manufacturing time."
             },
             {
               "title": "Easy checkout",
               "text": "Pay by card or PayPal"
             }
-          ]
+          ],
+          "hidden": false
         },
         {
           "id": "smxiqvmzl7avv",
@@ -97,12 +98,13 @@
           "text": "The model files here are sold on trust. I spend a painful amount of time designing them, and I share them with the community to make it easier for other owners to keep their Starquests on the road. These cars need the love.\n\nIf you buy a file, out of respect please **keep the files, and anything you print from them, to yourself**. Don't share, upload or resell them.",
           "signoff": "Thanks for keeping it fair.",
           "addSiteName": true,
-          "anchor": "trust"
+          "anchor": "trust",
+          "hidden": true
         },
         {
           "id": "smxiqvmzllbp8",
           "type": "products",
-          "heading": "Parts, files & stickers",
+          "heading": "Product Catalog",
           "showFilters": true,
           "category": "all",
           "background": "default",
@@ -116,7 +118,7 @@
           "items": [
             {
               "label": "Model files",
-              "title": "Print it yourself",
+              "title": "Print it yourself (COMING SOON)",
               "text": "Buy the file and we'll email it to you to print on your own machine. Every file comes with recommended material, orientation and settings."
             },
             {
@@ -222,247 +224,6 @@
     "paypalClientId": "",
     "products": [
       {
-        "name": "A-Pillar Gauge Pod",
-        "hidden": false,
-        "category": "Interior",
-        "fitment": "All years · LHD",
-        "description": "Dual 52mm gauge pod that replaces the driver-side A-pillar trim. Angled toward the driver so boost and AFR are easy to read.",
-        "notes": [
-          "Fits standard 52mm gauges",
-          "Mounts with the factory trim screws",
-          "File includes print orientation and support notes"
-        ],
-        "photos": [],
-        "file": {
-          "price": 8,
-          "formats": "STL, STEP"
-        },
-        "printed": {
-          "price": 45,
-          "material": "High-grade material built to last, matte black"
-        },
-        "sticker": {
-          "price": null,
-          "details": ""
-        }
-      },
-      {
-        "name": "Center Vent Louver Set",
-        "hidden": false,
-        "category": "Interior",
-        "fitment": "1982–1989",
-        "description": "Replacement louvers for the center dash vents. The originals get brittle with age and snap — these clip straight in.",
-        "notes": [
-          "Set of 2 vents",
-          "Printed in two pieces for a clean pivot"
-        ],
-        "photos": [],
-        "file": {
-          "price": 5,
-          "formats": "STL"
-        },
-        "printed": {
-          "price": 24,
-          "material": "High-grade material built to last, black"
-        },
-        "sticker": {
-          "price": null,
-          "details": ""
-        }
-      },
-      {
-        "name": "Door Lock Knobs (pair)",
-        "hidden": false,
-        "category": "Interior",
-        "fitment": "All years",
-        "description": "Simple, clean replacements for cracked or missing door lock knobs.",
-        "notes": [
-          "Threaded to match the factory rod",
-          "Available in black or grey"
-        ],
-        "photos": [],
-        "file": {
-          "price": 3,
-          "formats": "STL"
-        },
-        "printed": {
-          "price": 12,
-          "material": "High-grade material built to last"
-        },
-        "sticker": {
-          "price": null,
-          "details": ""
-        }
-      },
-      {
-        "name": "Shift Boot Trim Ring",
-        "hidden": false,
-        "category": "Interior",
-        "fitment": "5-speed manual",
-        "description": "Holds the shift boot to the console. Slightly thicker than stock so it doesn't flex loose over time.",
-        "notes": [
-          "Reuses the factory boot",
-          "Hidden screw mounting"
-        ],
-        "photos": [],
-        "file": {
-          "price": 4,
-          "formats": "STL, STEP"
-        },
-        "printed": {
-          "price": 22,
-          "material": "High-grade material built to last, matte black"
-        },
-        "sticker": {
-          "price": null,
-          "details": ""
-        }
-      },
-      {
-        "name": "Hood Scoop Mesh Insert",
-        "hidden": false,
-        "category": "Exterior",
-        "fitment": "All years",
-        "description": "Honeycomb insert for the hood scoop opening. Keeps leaves and debris out without blocking airflow.",
-        "notes": [
-          "UV-stable material for outdoor use",
-          "Press fit, no drilling"
-        ],
-        "photos": [],
-        "file": {
-          "price": 6,
-          "formats": "STL"
-        },
-        "printed": {
-          "price": 34,
-          "material": "High-grade UV-stable material built to last"
-        },
-        "sticker": {
-          "price": null,
-          "details": ""
-        }
-      },
-      {
-        "name": "License Plate Light Housing",
-        "hidden": false,
-        "category": "Exterior",
-        "fitment": "1982–1989",
-        "description": "Replacement housing for the rear plate light. Takes the stock bulb and lens.",
-        "notes": [
-          "Sold as a single housing",
-          "Gasket groove included"
-        ],
-        "photos": [],
-        "file": {
-          "price": 4,
-          "formats": "STL"
-        },
-        "printed": {
-          "price": 18,
-          "material": "High-grade material built to last, black"
-        },
-        "sticker": {
-          "price": null,
-          "details": ""
-        }
-      },
-      {
-        "name": "Intercooler Pipe Bracket",
-        "hidden": false,
-        "category": "Engine bay",
-        "fitment": "Intercooled turbo models",
-        "description": "Support bracket for the intercooler piping. Printed only — it sits near engine heat and needs a high-temp material.",
-        "notes": [
-          "Carbon-fibre reinforced",
-          "Includes stainless hardware"
-        ],
-        "photos": [],
-        "file": {
-          "price": null,
-          "formats": ""
-        },
-        "printed": {
-          "price": 38,
-          "material": "High-grade carbon-fibre material built to last"
-        },
-        "sticker": {
-          "price": null,
-          "details": ""
-        }
-      },
-      {
-        "name": "Relay Box Cover Clips (6)",
-        "hidden": false,
-        "category": "Engine bay",
-        "fitment": "All years",
-        "description": "The little clips that always break when you open the relay box. Set of six.",
-        "notes": [
-          "Slightly stronger than stock",
-          "Print a spare set — they're tiny"
-        ],
-        "photos": [],
-        "file": {
-          "price": 2,
-          "formats": "STL"
-        },
-        "printed": {
-          "price": 9,
-          "material": "High-grade material built to last"
-        },
-        "sticker": {
-          "price": null,
-          "details": ""
-        }
-      },
-      {
-        "name": "1:24 Starquest Desk Model",
-        "hidden": false,
-        "category": "Display",
-        "fitment": "Display model",
-        "description": "Multi-part 1:24 scale body and wheels, split so it prints cleanly and is easy to paint.",
-        "notes": [
-          "Body, wheels and base as separate parts",
-          "Narrowbody and widebody versions"
-        ],
-        "photos": [],
-        "file": {
-          "price": 15,
-          "formats": "STL"
-        },
-        "printed": {
-          "price": null,
-          "material": ""
-        },
-        "sticker": {
-          "price": null,
-          "details": ""
-        }
-      },
-      {
-        "name": "Fuse Box Diagram Label",
-        "hidden": false,
-        "category": "Decals",
-        "fitment": "All years",
-        "description": "Reproduction fuse layout label for the inside of the fuse box cover. The originals fade until they're unreadable.",
-        "notes": [
-          "Printed on white vinyl with a clear laminate",
-          "Pre-cut to the original shape"
-        ],
-        "photos": [],
-        "file": {
-          "price": null,
-          "formats": ""
-        },
-        "printed": {
-          "price": null,
-          "material": ""
-        },
-        "sticker": {
-          "price": 7,
-          "details": "Laminated vinyl, pre-cut"
-        }
-      },
-      {
         "name": "WireFab MFG Logo Sticker",
         "hidden": false,
         "category": "Decals",
@@ -472,7 +233,9 @@
           "About 5 in wide",
           "Outdoor-rated vinyl"
         ],
-        "photos": [],
+        "photos": [
+          "media/wirefab-starion-a-no-box.webp"
+        ],
         "file": {
           "price": null,
           "formats": ""
@@ -482,7 +245,7 @@
           "material": ""
         },
         "sticker": {
-          "price": 4,
+          "price": 2,
           "details": "Weatherproof vinyl, about 5 in wide"
         }
       }
@@ -490,6 +253,8 @@
   },
   "publish": {
     "repo": "https://github.com/WireChuck/wireframegarage.github.io",
-    "branch": "main"
+    "branch": "main",
+    "publishedAt": "2026-12-11T08:58:43.574Z",
+    "publishedHash": "596369687"
   }
 }
